@@ -6,19 +6,19 @@
 
 An interactive explorable about how exam-first schooling treats minds that think in jumps, links and side quests.
 
-[Live site](https://nonlinearthinkers.senvor.dev)
+**[Live Preview](https://nonlinearthinkers.senvor.dev)**
+
+[![Non-Linear Thinkers](assets/preview.png)](https://nonlinearthinkers.senvor.dev)
 
 </div>
 
 ---
 
+> **Status: in progress.** The page and its four sections are set up, but the writing and the simulations are still to come.
+
 ## What is it?
 
 A scrollable essay with small simulations you can play with.
-
-## Why I Built It
-
-Coming soon.
 
 ## How to Use It
 
@@ -41,10 +41,13 @@ Then open http://localhost:8000.
 
 ```
 non-linear-thinkers/
-├── index.html     # the essay and its sections
-├── css/style.css  # styles
-├── js/main.js     # mounts each section's simulation
-└── sims/          # one file per simulation
+├── index.html          # the essay and its sections
+├── css/style.css       # styles
+├── js/main.js          # mounts each section's simulation
+├── sims/               # one file per simulation
+├── assets/preview.png  # README screenshot
+├── CNAME               # custom domain for GitHub Pages
+└── LICENSE
 ```
 
 ## License
