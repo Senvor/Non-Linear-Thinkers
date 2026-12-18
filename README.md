@@ -6,7 +6,7 @@
 
 An interactive explorable about how exam-first schooling treats minds that think in jumps, links and side quests.
 
-[Live site](https://senvor.github.io/non-linear-thinkers/)
+[Live site](https://nonlinearthinkers.senvor.dev)
 
 </div>
 
@@ -22,7 +22,7 @@ Coming soon.
 
 ## How to Use It
 
-Open the [live site](https://senvor.github.io/non-linear-thinkers/), or run it locally:
+Open the [live site](https://nonlinearthinkers.senvor.dev), or run it locally:
 
 ```
 git clone https://github.com/Senvor/non-linear-thinkers.git
