@@ -14,7 +14,7 @@ An interactive explorable about how exam-first schooling treats minds that think
 
 ## What is it?
 
-A scrollable essay with small simulations you can play with, built for [Hack Club Explorables](https://explorables.hackclub.com).
+A scrollable essay with small simulations you can play with.
 
 ## Why I Built It
 
