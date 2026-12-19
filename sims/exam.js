@@ -60,7 +60,12 @@ export function mount(root) {
   root.append(make("p", QUESTION, "quote"));
 
   const guessBox = make("div");
-  guessBox.append(make("p", "Both answers below are scientifically correct. Guess first: how many marks will the creative one get under a strict key?"));
+  guessBox.append(make("p", "Two students answered. Both are scientifically correct."));
+  [["Answer A, memorised from the guide", ANSWERS.memorised], ["Answer B, the creative one", ANSWERS.creative]].forEach(([label, text]) => {
+    guessBox.append(make("p", label, "answer-label"));
+    guessBox.append(make("p", text, "quote"));
+  });
+  guessBox.append(make("p", "Guess first: how many marks will Answer B get under a strict key?"));
   const gRow = make("div", "", "row", { role: "group", "aria-label": "Your guess" });
   [0, 1, 2, 3].forEach(n => gRow.append(button(`${n} / 3`, () => { state.guess = n; sound.click(); start(); })));
   guessBox.append(gRow);

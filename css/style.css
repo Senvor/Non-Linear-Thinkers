@@ -2204,3 +2204,5 @@ footer p {
     margin-right: -128px;
   }
 }
+
+.answer-label{margin:.9rem 0 .2rem;font-family:"Caveat",cursive;font-size:1.15rem;color:#c0392b}
