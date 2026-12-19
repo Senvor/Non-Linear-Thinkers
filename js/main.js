@@ -1,5 +1,10 @@
 const sims = {
   "sim-intro": () => import("../sims/hook.js"),
+  "sim-exam": () => import("../sims/exam.js"),
+  "sim-class": () => import("../sims/class100.js"),
+  "sim-cost": () => import("../sims/pipeline.js"),
+  "sim-fix": () => import("../sims/redesign.js"),
+  "sim-wrap": () => import("../sims/wrapup.js")
 };
 
 for (const el of document.querySelectorAll(".sim")) {
