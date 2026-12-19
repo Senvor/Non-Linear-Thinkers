@@ -123,6 +123,15 @@ export function mount(root) {
         (wandered
           ? `You wandered ${wandered} time${wandered > 1 ? "s" : ""} and lost ${wandered * WANDER_COST} seconds for it. In the hook, wandering was the only way in. Here it is a cost.`
           : "No wandering, no problem. In the hook, wandering was the only way in. Here the question hands you the method, and the clock charges for every detour.");
+      if (marks < STEPS.length) {
+        const model = make("div", "", "model-answer");
+        model.append(make("p", "The answer the key wanted:", "answer-label"));
+        STEPS.forEach(st => {
+          const ok = st.options.find(o => o.ok);
+          model.append(make("p", `${st.title.replace(/ \(1 mark\)/, "")}: ${ok.text}`, "answer"));
+        });
+        area.append(model);
+      }
       area.append(button("Try again", run));
     }
   }
