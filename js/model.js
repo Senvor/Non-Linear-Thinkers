@@ -87,3 +87,41 @@ export function pearson(xs, ys) {
   }
   return dx && dy ? num / Math.sqrt(dx * dy) : 0;
 }
+
+// ---- "Someone like you" ----
+// A virtual student built from the reader's place on the line-to-web scale.
+// We assume they understand the topic a bit better than the class median (0.7),
+// so any low rank comes from the marking, not from what they know.
+export function youStudent(scale) {
+  const style = clamp(0.05 + 0.9 * scale);
+  const understanding = 0.7;
+  return {
+    id: "you", style, understanding,
+    recall: clamp(0.3 * understanding + 0.25 * (1 - style) + 0.125 + 0.1),
+    speed: 0.55
+  };
+}
+
+// Rank (1 = top) of a score among a list of scores.
+export const rankOf = (score, scores) => 1 + scores.filter(x => x > score).length;
+
+export function rankYou(scale, students, rules, seed = 1) {
+  const rows = runClass(students, rules, seed);
+  const you = scoreStudent(youStudent(scale), rules, () => 0.5);
+  return rankOf(you, rows.map(r => r.score));
+}
+
+// ---- The pipeline (Class 10 boards -> stream -> entrance) ----
+// prep = practice at reproducing the expected answer; und = real understanding (both 0-100).
+// A gate's mark mixes them: kw is how much of the mark comes from exact keywords and steps.
+export const PIPE_RULES = { boardsKw: 0.7, streamCut: 60, entranceKw: 0.85, seatCut: 70, scienceBoost: 8 };
+
+export const gateMark = (prep, und, kw) => clamp((kw * prep + (1 - kw) * und) / 100) * 100;
+
+// p = { prepB, undB, prepE, undE }: state at boards time and at entrance time (before any stream bonus)
+export function runPipeline(p, rules = PIPE_RULES) {
+  const boards = gateMark(p.prepB, p.undB, rules.boardsKw);
+  const science = boards >= rules.streamCut;
+  const entrance = gateMark(Math.min(100, p.prepE + (science ? rules.scienceBoost : 0)), p.undE, rules.entranceKw);
+  return { boards, science, entrance, seat: entrance >= rules.seatCut };
+}

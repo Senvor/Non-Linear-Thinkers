@@ -8,37 +8,47 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<a class="skip-link" href="#intro">Skip to the essay</a>
+<button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false"><span aria-hidden="true">♪</span> <span class="label">Sound off</span></button>
+
 <header class="hero">
   <p class="kicker">An explorable</p>
   <h1>Why is India's education system so bad for non-linear thinkers?</h1>
   <p class="lead">Scroll, play with the simulations, and see how a system built for one path treats minds that take many.</p>
 </header>
 
-<main>
+<main id="main">
   <section id="intro" class="chapter">
     <h2>1. Two ways to think</h2>
-    <div id="hook"></div>
-    <div class="sim" id="sim-intro"></div>
+    <p>Some people think in a straight line. Step one, step two, step three, done. Others think more like a spider's web: they jump, link a cricket fact to a physics problem, wander off for a bit, and come back holding the answer. Neither is better. Most of us do both, depending on the day and the puzzle.</p>
+    <p>Indian schooling, built around a few very large exams, has strong opinions about which one counts. We will get to that. First, a few puzzles. Each one has more than one road. Pick whichever feels natural. There is no wrong road here, which is sort of the whole point.</p>
+    <div class="sim loading" id="sim-intro"></div>
   </section>
 
   <section id="exam" class="chapter">
     <h2>2. The exam funnel</h2>
-    <p>Now see what an exam does with those roads. Mark an answer, then watch a whole class get ranked.</p>
-    <div class="sim" id="sim-exam"></div>
-    <div class="sim" id="sim-class"></div>
+    <p>Every year, lakhs of students write the same paper on the same day, and examiners mark stacks of answer sheets against a key: a list of the points, and often the exact words, a good answer should contain. That is fair in one way, because everyone is judged by the same list. It is unfair in another, because the list only knows one road.</p>
+    <p>Mark one answer yourself. Then meet an old friend from section 1 in exam clothes, and watch what the same rules do to a whole class.</p>
+    <div class="sim loading" id="sim-exam"></div>
+    <div class="sim loading" id="sim-timed"></div>
+    <div class="sim loading" id="sim-class"></div>
+    <div class="sim loading" id="sim-thinker"></div>
   </section>
 
   <section id="cost" class="chapter">
     <h2>3. What gets lost</h2>
-    <p>One small penalty early can quietly decide where a student ends up years later.</p>
-    <div class="sim" id="sim-cost"></div>
+    <p>A mark is never just a number. Class 10 marks help decide your stream. Your stream decides which entrance exams you can sit. Those decide your college, and your college has a lot to say about the rest. A few marks at fifteen can echo for years.</p>
+    <p>So instead of reading about it, live it. You will play one student through four school years, and make the kind of choices every Indian student will recognise.</p>
+    <div class="sim loading" id="sim-cost"></div>
   </section>
 
   <section id="fix" class="chapter">
     <h2>4. What could change</h2>
-    <p>Now you are the designer. Build an assessment and see who it helps, and what it costs.</p>
-    <div class="sim" id="sim-fix"></div>
-    <div class="sim" id="sim-wrap"></div>
+    <p>Complaining about exams is easy. Designing a better one is hard, because a fair exam still has to be marked for lakhs of students, by tired teachers, before results day. Policy is moving: the National Education Policy 2020 asks for assessment that tests understanding instead of rote recall. Turning that into an actual paper is the tricky part.</p>
+    <p>Your turn. Build an assessment and try to hit three goals at once.</p>
+    <div class="sim loading" id="sim-fix"></div>
+    <div class="sim loading" id="sim-wrap"></div>
+    <div class="sim loading" id="sim-notes"></div>
   </section>
 </main>
 
