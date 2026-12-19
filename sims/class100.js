@@ -1,119 +1,210 @@
-import { makeStudents, runClass, summary, isNonLinear, TODAY } from "../js/model.js";
+import { makeStudents, runClass, summary, isNonLinear, TODAY, mean, rankYou } from "../js/model.js";
+import { make, button, statTile, setPressed, sound, reducedMotion, wait } from "../js/ui.js";
+import { thinker, subscribe } from "../js/state.js";
 
 const STUDENTS = makeStudents(100, 7);
+const NON = STUDENTS.filter(isNonLinear);
+const AVG_NON = Math.round(mean(NON.map(s => s.understanding)) * 100);
+const AVG_LIN = Math.round(mean(STUDENTS.filter(s => !isNonLinear(s)).map(s => s.understanding)) * 100);
+const MED = [...STUDENTS].map(s => s.understanding).sort((a, b) => a - b)[50];
+const FAIR = [...STUDENTS].sort((a, b) => b.understanding - a.understanding);
+const FAIR_RANK = new Map(FAIR.map((s, i) => [s.id, i]));
+const FAIR_TOP = FAIR.slice(0, 20).filter(isNonLinear).length;
+// "roll number" order: a fixed shuffle so the class starts seated randomly
+const SEAT = new Map([...STUDENTS].map(s => [s.id, (s.id * 37) % 100]));
+
 const KNOBS = [
   { key: "keywordShare", label: "Marks for exact keywords", min: 0, max: 1, step: 0.05, fmt: v => Math.round(v * 100) + "%" },
   { key: "time", label: "Time per question", min: 0.4, max: 1.6, step: 0.05, fmt: v => v.toFixed(2) + "x" },
   { key: "openness", label: "Open-ended questions", min: 0, max: 1, step: 0.05, fmt: v => Math.round(v * 100) + "%" },
   { key: "coaching", label: "Coaching hours", min: 0, max: 100, step: 5, fmt: v => v + " h" }
 ];
-const CELL = 34;
+const GUESSES = [["0-2", 0, 2], ["3-5", 3, 5], ["6-8", 6, 8]];
 
 export function mount(root) {
   root.classList.add("stack");
   const rules = { ...TODAY };
-  let guessed = false;
+  let mode = "exam";
 
-  const make = (tag, text, cls) => {
-    const el = document.createElement(tag);
-    if (text) el.textContent = text;
-    if (cls) el.className = cls;
-    return el;
-  };
-
-  intro();
-
-  function intro() {
-    root.textContent = "";
-    root.append(make("h3", "Class of 100"));
-    root.append(make("p", "100 simulated students. Orange are non-linear thinkers, blue are linear thinkers. Both groups understand the topic equally well on average. Under today's rules, how many of the top 20 are non-linear?"));
-    const row = make("div", "", "row");
-    ["0-2", "3-7", "8-12", "13-20"].forEach(label => {
-      const b = make("button", label);
-      b.onclick = () => { guessed = true; build(label); };
-      row.append(b);
-    });
-    root.append(row);
-  }
+  root.append(make("h3", "Class of 100"));
+  const intro = make("div");
+  intro.append(make("p", `Here are 100 simulated students. ${NON.length} of them are non-linear thinkers (orange); the rest are linear thinkers (blue). On real understanding the two groups are close: ${AVG_NON} for non-linear and ${AVG_LIN} for linear, on average, out of 100. So in a perfectly fair ranking, about ${FAIR_TOP} of the top 20 would be orange.`));
+  intro.append(make("p", "Under today's exam rules, how many of the top 20 are non-linear?", "step-title"));
+  const row = make("div", "", "row", { role: "group", "aria-label": "Your guess" });
+  GUESSES.forEach(([label]) => row.append(button(label, () => { sound.click(); build(label); })));
+  intro.append(row);
+  root.append(intro);
 
   function build(guess) {
-    root.textContent = "";
-    root.append(make("h3", "Class of 100"));
-    const stat = make("div", "", "stats");
-    const grid = make("div", "", "grid");
-    grid.style.height = CELL * 10 + "px";
+    intro.remove();
+    const reveal = make("p", "", "reveal", { "aria-live": "polite" });
+    const legend = make("p", "Rank runs left to right, top to bottom: the top 20 are the first two rows. A red ring means \"labelled weak\" (bottom 30). A white centre means that student actually understands more than the class median. Tap or click a dot for its story.", "small");
+    const grid = make("div", "", "grid", { role: "group", "aria-label": "100 students, in rank order. Use arrow keys to move between them." });
+    const top20 = make("div", "", "top20", { "aria-hidden": "true" });
+    top20.append(make("span", "top 20"));
+    grid.append(top20);
+    const detail = make("p", "Pick a dot to see who it is.", "detail", { "aria-live": "polite" });
     const dots = new Map();
+    let rows = [];
+    let focusIdx = 0;
 
     STUDENTS.forEach(s => {
-      const d = make("div", "", "dot " + (isNonLinear(s) ? "non" : "lin"));
-      d.title = `understanding ${Math.round(s.understanding * 100)}%`;
+      const d = make("button", "", "dot " + (isNonLinear(s) ? "non" : "lin"));
+      d.type = "button";
+      d.tabIndex = -1;
+      d.addEventListener("click", () => { focusIdx = rankIndex(s.id); select(s); });
       grid.append(d);
       dots.set(s.id, d);
     });
+    grid.addEventListener("keydown", e => {
+      const moves = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 10, ArrowUp: -10, Home: -100, End: 100 };
+      if (!(e.key in moves)) return;
+      e.preventDefault();
+      focusIdx = Math.max(0, Math.min(99, focusIdx + moves[e.key]));
+      const s = order()[focusIdx];
+      select(s);
+      dots.get(s.id).focus();
+    });
 
-    root.append(make("p", `You guessed ${guess}. Rank order runs left to right, top to bottom. A red ring means "labelled weak" (bottom 30%). A white centre means that student actually understands more than the class median.`, "small"));
-    root.append(grid);
-    root.append(stat);
+    const stats = make("div", "", "stats");
+    const tTop = statTile("Non-linear in the top 20", v => `${Math.round(v)} / 20`);
+    const tLin = statTile("Average marks (linear)");
+    const tNon = statTile("Average marks (non-linear)");
+    const tMis = statTile("Labelled weak but above-median understanding");
+    stats.append(tTop.el, tLin.el, tNon.el, tMis.el);
+    const you = make("p", "", "you-line", { "aria-live": "polite" });
 
+    const fairRow = make("div", "", "row");
+    const fairBtn = button("Rank by what they actually know", () => setMode(mode === "fair" ? "exam" : "fair"));
+    fairBtn.setAttribute("aria-pressed", "false");
+    fairRow.append(fairBtn);
+
+    root.append(reveal, legend, grid, detail, stats, you, fairRow);
+
+    const knobBox = make("div", "", "knobs");
+    knobBox.append(make("p", "Now change the rules and watch the class reshuffle:", "step-title"));
     KNOBS.forEach(k => {
       const wrap = make("label", "", "knob");
-      const name = make("span", k.label);
       const val = make("b");
-      const input = document.createElement("input");
+      const input = make("input");
       input.type = "range";
       input.min = k.min; input.max = k.max; input.step = k.step;
       input.value = rules[k.key];
-      input.oninput = () => { rules[k.key] = Number(input.value); update(); };
-      wrap.append(name, input, val);
+      input.addEventListener("input", () => { rules[k.key] = Number(input.value); if (mode === "fair") setMode("exam", true); else update(); });
+      wrap.append(make("span", k.label), input, val);
       wrap.val = val; wrap.input = input; wrap.knob = k;
-      root.append(wrap);
+      knobBox.append(wrap);
     });
-
     const pc = make("label", "", "check");
-    const cb = document.createElement("input");
+    const cb = make("input");
     cb.type = "checkbox";
-    cb.onchange = () => { rules.partialCredit = cb.checked; update(); };
+    cb.addEventListener("change", () => { rules.partialCredit = cb.checked; if (mode === "fair") setMode("exam", true); else update(); });
     pc.append(cb, document.createTextNode(" Give partial credit for correct method"));
-    root.append(pc);
+    knobBox.append(pc);
+    const btns = make("div", "", "row");
+    btns.append(
+      button("Try one tweak: fewer keyword marks, more open questions, a bit more time", () => {
+        rules.keywordShare = Math.max(0, TODAY.keywordShare - 0.3);
+        rules.openness = Math.max(rules.openness, 0.7);
+        rules.time = Math.min(1.6, rules.time + 0.25);
+        syncKnobs(); setMode("exam", true);
+      }),
+      button("Reset to today's rules", () => { Object.assign(rules, TODAY); cb.checked = false; syncKnobs(); setMode("exam", true); })
+    );
+    knobBox.append(btns);
+    root.append(knobBox);
 
-    const flip = make("button", "Try one tweak: 30% fewer keyword marks, more open questions, a bit more time");
-    flip.onclick = () => {
-      rules.keywordShare = Math.max(0, TODAY.keywordShare - 0.3);
-      rules.openness = Math.max(rules.openness, 0.7);
-      rules.time = Math.min(1.6, rules.time + 0.25);
-      syncKnobs();
-      update();
-    };
-    const reset = make("button", "Reset to today's rules");
-    reset.onclick = () => { Object.assign(rules, TODAY); cb.checked = false; syncKnobs(); update(); };
-    root.append(flip, reset);
+    const order = () => (mode === "fair" ? FAIR : rows.map(r => r.s));
+    const rankIndex = id => order().findIndex(s => s.id === id);
 
-    function syncKnobs() {
-      root.querySelectorAll(".knob").forEach(w => { w.input.value = rules[w.knob.key]; });
+    function syncKnobs() { knobBox.querySelectorAll(".knob").forEach(w => { w.input.value = rules[w.knob.key]; }); }
+
+    function place(rankOf, stagger) {
+      const rm = reducedMotion();
+      STUDENTS.forEach(s => {
+        const i = rankOf(s);
+        const d = dots.get(s.id);
+        d.style.left = (i % 10) * 10 + "%";
+        d.style.top = Math.floor(i / 10) * 10 + "%";
+        d.style.transitionDelay = stagger && !rm ? Math.floor(i / 10) * 70 + (i % 10) * 8 + "ms" : "0ms";
+      });
     }
 
-    function update() {
-      const rows = runClass(STUDENTS, rules);
+    function select(s) {
+      dots.forEach(d => { d.tabIndex = -1; d.classList.remove("sel"); });
+      const d = dots.get(s.id);
+      d.tabIndex = 0;
+      d.classList.add("sel");
+      const exam = rows.findIndex(r => r.s.id === s.id);
+      const better = STUDENTS.filter(o => o.understanding < s.understanding).length;
+      const r = rows[exam];
+      detail.textContent = `${isNonLinear(s) ? "Non-linear" : "Linear"} thinker. Exam rank #${exam + 1}, marks ${Math.round(r.score)}. ` +
+        `By what they really know: #${FAIR_RANK.get(s.id) + 1} (understands more than ${better} classmates).` +
+        (r.weak ? (r.mislabelled ? " Labelled weak, but isn't." : " Labelled weak.") : "");
+      sound.click();
+    }
+
+    function setMode(m, quiet) {
+      mode = m;
+      setPressed(fairBtn, m === "fair");
+      fairBtn.textContent = m === "fair" ? "Back to exam marks" : "Rank by what they actually know";
+      if (!quiet) sound.click();
+      update(true);
+    }
+
+    function update(stagger = false) {
+      rows = runClass(STUDENTS, rules);
       const sum = summary(rows);
+      const examRank = new Map(rows.map(r => [r.s.id, r.rank]));
+      place(s => (mode === "fair" ? FAIR_RANK.get(s.id) : examRank.get(s.id)), stagger);
       rows.forEach(r => {
         const d = dots.get(r.s.id);
-        d.style.transform = `translate(${(r.rank % 10) * CELL}px, ${Math.floor(r.rank / 10) * CELL}px)`;
-        d.classList.toggle("weak", r.weak);
-        d.classList.toggle("hidden-talent", r.mislabelled);
+        d.classList.toggle("weak", mode === "exam" && r.weak);
+        d.classList.toggle("hidden-talent", r.s.understanding > MED);
+        d.setAttribute("aria-label", `${isNonLinear(r.s) ? "Non-linear" : "Linear"} student, exam rank ${r.rank + 1}, understanding ${Math.round(r.s.understanding * 100)}`);
       });
-      root.querySelectorAll(".knob").forEach(w => { w.val.textContent = w.knob.fmt(rules[w.knob.key]); });
-      stat.textContent = "";
-      [
-        ["Non-linear in the top 20", `${sum.topNonLinear} / 20`],
-        ["Average marks (linear)", Math.round(sum.avgLinear)],
-        ["Average marks (non-linear)", Math.round(sum.avgNonLinear)],
-        ["Labelled weak but above-median understanding", sum.mislabelled]
-      ].forEach(([label, v]) => {
-        const c = make("div", "", "stat");
-        c.append(make("b", String(v)), make("span", label));
-        stat.append(c);
-      });
+      knobBox.querySelectorAll(".knob").forEach(w => { w.val.textContent = w.knob.fmt(rules[w.knob.key]); });
+      grid.classList.toggle("fair", mode === "fair");
+      if (mode === "fair") {
+        tTop.set(FAIR_TOP);
+        tTop.label.textContent = "Non-linear in the top 20, ranked by real understanding";
+        reveal.textContent = `Ranked by what they actually know: ${FAIR_TOP} of the top 20 are non-linear. Under the exam you just set, it is ${sum.topNonLinear}. Press "Back to exam marks" and watch them fall.`;
+      } else {
+        tTop.set(sum.topNonLinear);
+        tTop.label.textContent = "Non-linear in the top 20";
+      }
+      tLin.set(sum.avgLinear);
+      tNon.set(sum.avgNonLinear);
+      tMis.set(sum.mislabelled);
+      youLine();
     }
-    update();
+
+    function youLine() {
+      const t = thinker();
+      you.textContent = t
+        ? `Someone who thinks like you (from your choices so far), and understands a bit more than the median student, would rank #${rankYou(t.scale, STUDENTS, rules)} of 101 under these rules.`
+        : "";
+    }
+
+    // The reveal: students start in roll-number order, then the exam sorts them.
+    place(s => SEAT.get(s.id), false);
+    rows = runClass(STUDENTS, rules);
+    const first = summary(rows);
+    tTop.set(0); tLin.set(0); tNon.set(0); tMis.set(0);
+    reveal.textContent = `You guessed ${guess}. The class sits down in roll-number order. Marking...`;
+
+    (async () => {
+      await wait(reducedMotion() ? 0 : 700);
+      update(true);
+      sound.stamp();
+      const [lo, hi] = GUESSES.find(g => g[0] === guess).slice(1);
+      const n = first.topNonLinear;
+      const hit = n >= lo && n <= hi;
+      reveal.textContent = `You guessed ${guess}. The answer is ${n}. ${n === 0 ? "Not one." : ""} ${hit ? "Good instinct." : ""} ` +
+        `Ranked by what they actually know, ${FAIR_TOP} of the top 20 would be orange. The exam turned ${FAIR_TOP} into ${n}.`;
+      reveal.classList.add("big");
+    })();
+
+    subscribe(youLine);
   }
 }
