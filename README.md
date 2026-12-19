@@ -20,6 +20,14 @@ An interactive explorable about how exam-first schooling treats minds that think
 
 A scrollable essay with small simulations you can play with.
 
+## Why I Built It
+
+I made this for [Hack Club Explorables](https://explorables.hackclub.com), a program where you build an explorable essay, basically an essay you can play with.
+
+The topic I picked is something I think about a lot. India's education system is built around exams, and exams reward one kind of thinking: memorize, follow the steps, write the right answer. But some minds don't work in a straight line. They think in jumps, connect random things and go off on side quests, and the system mostly treats that as a problem instead of a strength.
+
+I didn't want to just write another rant about it. With small interactive simulations, you can actually play with the argument and see it for yourself instead of only reading it.
+
 ## How to Use It
 
 Open the [live site](https://nonlinearthinkers.senvor.dev), or run it locally:
