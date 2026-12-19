@@ -51,21 +51,41 @@ export function setPressed(btn, on) {
   btn.classList.toggle("on", !!on);
 }
 
-// ---- Sound: off by default, made with WebAudio, no files ----
+// ---- Sound: on by default (the reader can mute it, and the choice is remembered).
+// Browsers only allow audio after a gesture, so the AudioContext is created on the first
+// tap, click or key press. Nothing plays, and nothing errors, before that.
 let ctx = null;
+let master = null;
+const KEY = "nlt-sound";
+const stored = (() => { try { return localStorage.getItem(KEY); } catch (e) { return null; } })();
+
+function unlock() {
+  if (!ctx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try {
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = 0.55;
+      master.connect(ctx.destination);
+    } catch (e) { ctx = null; return; }
+  }
+  if (ctx.state === "suspended") ctx.resume().catch(() => {});
+}
+["pointerdown", "keydown", "touchstart"].forEach(ev =>
+  addEventListener(ev, unlock, { capture: true, passive: true }));
+
 export const sound = {
-  on: false,
+  on: stored !== "off",
   toggle(v = !this.on) {
     this.on = v;
-    if (v && !ctx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) ctx = new AC();
-    }
-    if (ctx && ctx.state === "suspended") ctx.resume();
+    try { localStorage.setItem(KEY, v ? "on" : "off"); } catch (e) { /* private mode */ }
+    if (v) unlock();
     return this.on;
   },
+  ready() { return this.on && ctx && ctx.state === "running"; },
   tone(freq, dur = 0.08, type = "square", vol = 0.06, slide = 0) {
-    if (!this.on || !ctx) return;
+    if (!this.ready()) return;
     const t = ctx.currentTime;
     const o = ctx.createOscillator();
     const g = ctx.createGain();
@@ -74,15 +94,15 @@ export const sound = {
     if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(40, freq + slide), t + dur);
     g.gain.setValueAtTime(vol, t);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g).connect(ctx.destination);
+    o.connect(g).connect(master);
     o.start(t);
     o.stop(t + dur + 0.02);
   },
-  click() { this.tone(900, 0.03, "square", 0.03); },
+  click() { this.tone(900, 0.03, "triangle", 0.035); },
   tick() { this.tone(1200, 0.05, "triangle", 0.05, 300); },
   cross() { this.tone(220, 0.12, "sawtooth", 0.04, -80); },
   stamp() {
-    if (!this.on || !ctx) return;
+    if (!this.ready()) return;
     const t = ctx.currentTime;
     const buf = ctx.createBuffer(1, ctx.sampleRate * 0.12, ctx.sampleRate);
     const d = buf.getChannelData(0);
@@ -91,7 +111,7 @@ export const sound = {
     const g = ctx.createGain();
     g.gain.value = 0.35;
     src.buffer = buf;
-    src.connect(g).connect(ctx.destination);
+    src.connect(g).connect(master);
     src.start(t);
     this.tone(90, 0.15, "sine", 0.2, -40);
   },

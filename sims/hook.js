@@ -77,19 +77,20 @@ export function mount(root) {
     const lines = make("div", "", "chalk-lines");
     const skip = button("Skip animation", null, "skip-anim");
     wrap.append(lines, skip);
+    skip.hidden = true;
     return { wrap, lines, skip };
   }
 
   async function writeSteps(b, steps) {
     const t = typer();
-    b.skip.hidden = reducedMotion();
+    b.skip.hidden = t.skipped;
     b.skip.onclick = () => { t.skip(); b.skip.hidden = true; };
     for (const s of steps) {
       const line = make("p");
       b.lines.append(line);
       sound.click();
-      await t.type(line, s);
-      await t.pause(280);
+      await t.type(line, s, 14);
+      await t.pause(160);
     }
     b.skip.hidden = true;
   }
@@ -116,7 +117,19 @@ export function mount(root) {
     const done = make("p", `Answer: ${PUZZLES[i].answer}`, "answer");
     const last = i + 1 === PUZZLES.length;
     const next = button(last ? "One more puzzle (a strange one)" : "Next puzzle", () => (last ? sideQuest() : showPuzzle(i + 1, true)));
-    out.append(done, next);
+    const other = PUZZLES[i].paths.find(q => q !== path);
+    const row2 = make("div", "", "row");
+    const peek = button(`See the other road: ${other.label.toLowerCase()}`, async () => {
+      peek.remove();
+      const b2 = board();
+      row2.before(b2.wrap);
+      await writeSteps(b2, other.steps);
+      const same = make("p", `Same answer: ${PUZZLES[i].answer}`, "answer");
+      row2.before(same);
+      live.textContent = `The other road also gives ${PUZZLES[i].answer}.`;
+    }, "ghost");
+    row2.append(next, peek);
+    out.append(done, row2);
     live.textContent = `Answer: ${PUZZLES[i].answer}.`;
     sound.ding();
     next.focus();

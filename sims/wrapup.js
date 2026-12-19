@@ -105,45 +105,53 @@ export function mount(root) {
   }
 
   function paint(ctx, W, H, d) {
-    const font = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
-    ctx.fillStyle = "#121212"; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = "#1c1c1c";
-    ctx.beginPath();
-    if (ctx.roundRect) ctx.roundRect(60, 60, W - 120, H - 120, 36); else ctx.rect(60, 60, W - 120, H - 120);
-    ctx.fill();
-    ctx.fillStyle = "#ff7a1a"; ctx.font = `600 28px ${font}`;
-    ctx.fillText("AN EXPLORABLE", 120, 150);
-    ctx.fillStyle = "#ececec"; ctx.font = `700 54px ${font}`;
-    let y = wrap(ctx, "Non-linear thinkers: my run", 120, 225, W - 240, 64);
+    const body = "'Source Sans 3', 'Segoe UI', system-ui, sans-serif";
+    const display = "Fraunces, Georgia, serif";
+    const hand = "Caveat, 'Segoe Print', cursive";
+    const L = 150;
+    ctx.fillStyle = "#f6efdf"; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "#cbd8ea"; ctx.lineWidth = 2;
+    for (let y = 200; y < H; y += 52) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    ctx.strokeStyle = "#e39a95"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(L - 40, 0); ctx.lineTo(L - 40, H); ctx.stroke();
 
-    y += 30;
-    const grad = ctx.createLinearGradient(120, 0, W - 120, 0);
-    grad.addColorStop(0, "#4cc9f0"); grad.addColorStop(1, "#ff7a1a");
-    ctx.fillStyle = grad; ctx.fillRect(120, y, W - 240, 14);
-    const mx = 120 + (W - 240) * (d.t ? d.t.scale : 0.5);
-    ctx.fillStyle = "#ececec"; ctx.beginPath(); ctx.arc(mx, y + 7, 22, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#9a9a9a"; ctx.font = `28px ${font}`;
-    ctx.fillText("Line", 120, y + 70);
-    ctx.textAlign = "right"; ctx.fillText("Web", W - 120, y + 70); ctx.textAlign = "left";
-    y += 130;
+    ctx.fillStyle = "#c0352b"; ctx.font = `700 46px ${hand}`;
+    ctx.fillText("My run", L, 120);
+    ctx.fillStyle = "#1f2638"; ctx.font = `700 50px ${display}`;
+    let y = wrap(ctx, "Why is India's education system so bad for non-linear thinkers?", L, 196, W - L - 90, 60);
+
+    y += 50;
+    const x0 = L + 20, x1 = W - 110;
+    ctx.strokeStyle = "#1f2638"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.moveTo(x0, y - 12); ctx.lineTo(x0, y + 12); ctx.moveTo(x1, y - 12); ctx.lineTo(x1, y + 12); ctx.stroke();
+    const mx = x0 + (x1 - x0) * (d.t ? d.t.scale : 0.5);
+    ctx.strokeStyle = "#c0352b"; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.ellipse(mx, y, 26, 23, -0.2, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = "#545b6b"; ctx.font = `700 34px ${hand}`;
+    ctx.fillText("Line", x0, y + 56);
+    ctx.textAlign = "right"; ctx.fillText("Web", x1, y + 56); ctx.textAlign = "left";
+    y += 120;
 
     recapLines(d).forEach(([k, v]) => {
-      ctx.fillStyle = "#ff7a1a"; ctx.font = `600 30px ${font}`;
-      ctx.fillText(k, 120, y); y += 46;
-      ctx.fillStyle = "#ececec"; ctx.font = `32px ${font}`;
-      y = wrap(ctx, v, 120, y, W - 240, 44) + 24;
+      ctx.fillStyle = "#545b6b"; ctx.font = `600 24px ${body}`;
+      ctx.fillText(k.toUpperCase(), L, y); y += 42;
+      ctx.fillStyle = "#1f2638"; ctx.font = `32px ${body}`;
+      y = wrap(ctx, v, L, y, W - L - 90, 44) + 26;
     });
     y += 20;
-    ctx.fillStyle = "#ececec"; ctx.font = `italic 600 34px ${font}`;
-    y = wrap(ctx, CLOSING, 120, y, W - 240, 48);
-    y += 40;
-    ctx.fillStyle = "#9a9a9a"; ctx.font = `28px ${font}`;
-    ctx.fillText("nonlinearthinkers.senvor.dev", 120, y);
-    return y + 100;
+    ctx.fillStyle = "#1f2638"; ctx.font = `italic 600 36px ${display}`;
+    y = wrap(ctx, CLOSING, L, y, W - L - 90, 50);
+    y += 50;
+    ctx.fillStyle = "#c0352b"; ctx.font = `700 38px ${hand}`;
+    ctx.fillText("nonlinearthinkers.senvor.dev", L, y);
+    return y + 90;
   }
 
-  function saveImage() {
+  async function saveImage() {
     sound.click();
+    try {
+      await Promise.all(["700 50px Fraunces", "32px 'Source Sans 3'", "700 40px Caveat"].map(f => document.fonts.load(f)));
+    } catch (e) { /* draw with fallback fonts */ }
     const d = recapData();
     const W = 1080;
     const c = document.createElement("canvas");
@@ -212,4 +220,5 @@ export function mountNotes(root) {
     wl.append(li);
   });
   root.append(wl);
+  root.append(make("p", "The drawings of Ishaan, Nikumbh, Ishaan's father, the strict teacher, Meera and Aarav are original illustrations inspired by the film. They are not film stills or likenesses of the actors.", "note"));
 }

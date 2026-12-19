@@ -18,14 +18,17 @@ An interactive explorable about how exam-first schooling treats minds that think
 
 ## What is it?
 
-A scrollable essay with small simulations you can play with:
+A scrollable essay, styled like a school exercise book, with small simulations you can play with. The film *Taare Zameen Par* (2007) runs through it as an example: Ishaan, the boy everyone calls lazy, and Nikumbh, the teacher who finally sees how his mind works.
 
-1. **Two ways to think** - four puzzles with more than one road, including a side quest you can only solve by wandering off and finding a clue.
-2. **The exam funnel** - mark a rainbow answer with a strict key, sit the side-quest puzzle again as a timed exam question, then watch a class of 100 get ranked (and re-ranked by what they actually know). A small card shows where your own choices sit on a line-to-web scale.
+1. **Two ways to think** - four puzzles with more than one road, on a chalkboard, including a side quest you can only solve by wandering off and finding a clue.
+2. **The exam funnel** - mark a rainbow answer with a strict key, sit the side-quest puzzle again as a timed exam question, then watch a class of 100 get ranked (and re-ranked by what they actually know). A sticky note shows where your own choices sit on a line-to-web scale.
 3. **What gets lost** - *Be Meera*: play one student through four school years and two big gates, then replay as Aarav and compare. An optional panel lets you change the rules.
-4. **What could change** - drag assessment blocks onto an exam paper and try to hit three goals at once, then get a recap card of your run that you can save as an image.
+4. **What could change** - drag assessment blocks onto an exam paper and try to hit three goals at once.
+5. **The last scene** - a recap card of your run that you can save as an image, plus the fine print.
 
-Sound effects are off by default (toggle at the top). Nothing you do is saved or sent anywhere.
+Small extras: a tiny Ishaan walks down the margin as you read (tap him), some phrases open side quests, and the window doodle in section 1 shows what Ishaan imagines. Sound is on by default and the mute button remembers your choice.
+
+The drawings of the characters are original illustrations inspired by the film, not film stills or likenesses of the actors.
 
 ## Why I Built It
 
@@ -50,6 +53,7 @@ Then open http://localhost:8000.
 ## Tech Stack
 
 - **HTML, CSS, JavaScript** - plain static site, no build step, no libraries
+- **Fonts** - Fraunces, Source Sans 3 and Caveat (SIL Open Font License), self-hosted
 - **ES modules** - one JavaScript file per section
 - **GitHub Pages** - hosting
 
@@ -66,8 +70,12 @@ non-linear-thinkers/
 ├── js/state.js         # the reader's choices, in memory only
 ├── js/ui.js            # shared helpers: count-ups, stamps, optional sound
 ├── js/drag.js          # touch + mouse drag for cards
+├── js/characters.js    # hand-drawn SVG portraits of the characters
+├── js/faces.js         # small SVG faces for Meera, Aarav and classmates
+├── js/walker.js        # the little Ishaan who walks down the margin
+├── fonts/              # Fraunces, Source Sans 3 and Caveat (self-hosted)
 ├── sims/               # one file per simulation
-├── assets/preview.png  # README screenshot
+├── assets/            # README screenshot, favicon, share image
 ├── CNAME               # custom domain for GitHub Pages
 └── LICENSE
 ```

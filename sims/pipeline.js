@@ -1,13 +1,14 @@
 import { PIPE_RULES, gateMark, runPipeline, clamp } from "../js/model.js";
 import { make, button, sound, stamp, countUp, wait, reducedMotion } from "../js/ui.js";
 import { signal, setRun, thinker } from "../js/state.js";
+import { face } from "../js/faces.js";
 
 // prep = practice at the expected answers, und = real understanding (0-100).
 // kw / cur multiply how much this student gets out of drilling / exploring.
 export const PLAYERS = {
-  Meera: { icon: "🧭", start: { prep: 40, und: 55 }, kw: 0.8, cur: 1.3,
+  Meera: { start: { prep: 40, und: 55 }, kw: 0.8, cur: 1.3,
     blurb: "Meera takes things apart to see how they work. Lists of keywords slide off her brain like water off a duck." },
-  Aarav: { icon: "📖", start: { prep: 50, und: 45 }, kw: 1.2, cur: 0.8,
+  Aarav: { start: { prep: 50, und: 45 }, kw: 1.2, cur: 0.8,
     blurb: "Aarav remembers lists easily and likes knowing exactly what the teacher wants. Not a bad way to be." }
 };
 
@@ -58,10 +59,10 @@ export function playRun(name, picks, rules = PIPE_RULES) {
 
 // The four classmates for "what if the rules changed".
 const CLASS = [
-  { name: "Aarav", icon: "📖", note: "memorises well, understands the basics", p: { prepB: 70, undB: 50, prepE: 82, undE: 52 } },
-  { name: "Meera", icon: "🧭", note: "connects ideas, writes in her own words", p: { prepB: 42, undB: 85, prepE: 54, undE: 88 } },
-  { name: "Kabir", icon: "🎨", note: "solves problems sideways, average recall", p: { prepB: 45, undB: 62, prepE: 57, undE: 64 } },
-  { name: "Isha", icon: "📐", note: "strong at both, steady worker", p: { prepB: 68, undB: 78, prepE: 80, undE: 80 } }
+  { name: "Aarav", note: "memorises well, understands the basics", p: { prepB: 70, undB: 50, prepE: 82, undE: 52 } },
+  { name: "Meera", note: "connects ideas, writes in her own words", p: { prepB: 42, undB: 85, prepE: 54, undE: 88 } },
+  { name: "Kabir", note: "solves problems sideways, average recall", p: { prepB: 45, undB: 62, prepE: 57, undE: 64 } },
+  { name: "Isha", note: "strong at both, steady worker", p: { prepB: 68, undB: 78, prepE: 80, undE: 80 } }
 ];
 
 export function mount(root) {
@@ -81,7 +82,8 @@ export function mount(root) {
     const picks = [];
     let prep = P.start.prep, und = P.start.und;
     game.textContent = "";
-    const intro = make("p", `${P.icon} You are ${name}. ${P.blurb} Four school years, four choices. Your marks are visible to everyone. Your real understanding is hidden, as it is in real life.`);
+    const intro = make("div", "", "player");
+    intro.append(face(name), make("p", `You are ${name}. ${P.blurb} Four school years, four choices. Everyone can see your marks. Your real understanding stays hidden, the way it does in real life.`));
     const meters = make("div", "", "meters");
     const mMarks = meter("Marks (what the school sees)");
     const mUnd = meter("Real understanding");
@@ -261,8 +263,8 @@ export function mount(root) {
     function draw() {
       table.textContent = "";
       const people = [...CLASS];
-      if (done.Meera) people.push({ name: "Your Meera", icon: "🧭", note: "the run you just played", p: done.Meera.p, you: true });
-      if (done.Aarav) people.push({ name: "Your Aarav", icon: "📖", note: "the run you just played", p: done.Aarav.p, you: true });
+      if (done.Meera) people.push({ name: "Your Meera", face: "Meera", note: "the run you just played", p: done.Meera.p, you: true });
+      if (done.Aarav) people.push({ name: "Your Aarav", face: "Aarav", note: "the run you just played", p: done.Aarav.p, you: true });
       let lost = null;
       let allGood = true;
       people.forEach(person => {
@@ -272,7 +274,7 @@ export function mount(root) {
           if (!lost || person.p.undE > lost.person.p.undE) lost = { person, r };
         }
         const row = make("div", "", "person" + (person.you ? " yours" : ""));
-        row.append(make("div", `${person.icon} ${person.name}`, "who"), make("small", person.note));
+        row.append(face(person.face || person.name, "small"), make("div", person.name, "who"), make("small", person.note));
         row.append(make("span", `Real understanding: ${Math.round(person.p.undE)}`, "tiny"), bar(person.p.undE, "truth"));
         row.append(make("span", `Gate 1, boards: ${Math.round(r.boards)} → ${r.science ? "Science" : "Other stream"}`, "tiny"), bar(r.boards, r.science ? "pass" : "fail"));
         row.append(make("span", `Gate 2, entrance: ${Math.round(r.entrance)} → ${r.seat ? "Seat won" : "No seat"}`, "tiny"), bar(r.entrance, r.seat ? "pass" : "fail"));

@@ -4,62 +4,215 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Why is India's education system so bad for non-linear thinkers?</title>
-<meta name="description" content="An explorable about how India's exam-first schooling treats people who think in jumps, links and side quests.">
+<meta name="description" content="An explorable essay by Senvor about how India's exam-first schooling treats minds that think in jumps, links and side quests. Solve puzzles, mark an exam, live four school years, then design a fairer test.">
+<meta name="author" content="Senvor">
+<meta name="theme-color" content="#f6efdf">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why is India's education system so bad for non-linear thinkers?">
+<meta property="og:description" content="An explorable essay you can play with. Puzzles, a strict marking key, four school years and a fairer exam to design.">
+<meta property="og:url" content="https://nonlinearthinkers.senvor.dev/">
+<meta property="og:image" content="https://nonlinearthinkers.senvor.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A ruled exercise-book page with the essay's title and a red-pen tick.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <a class="skip-link" href="#intro">Skip to the essay</a>
-<button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false"><span aria-hidden="true">♪</span> <span class="label">Sound off</span></button>
+<div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+<button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="true">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="waves" d="M15.5 9c1.2 1.6 1.2 4.4 0 6M18 6.5c2.4 3 2.4 8 0 11"/></svg>
+  <span class="label">Sound on</span>
+</button>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+</svg>
 
 <header class="hero">
-  <p class="kicker">An explorable</p>
-  <h1>Why is India's education system so bad for non-linear thinkers?</h1>
-  <p class="lead">Scroll, play with the simulations, and see how a system built for one path treats minds that take many.</p>
+  <div class="label-card">
+    <p class="kicker">An explorable essay</p>
+    <h1>Why is India's education system so bad for non&#8209;linear thinkers?</h1>
+    <p class="byline">by <a href="https://senvor.dev">Senvor</a></p>
+    <dl class="fields">
+      <div><dt>Subject</dt><dd>Minds that wander</dd></div>
+      <div><dt>Class</dt><dd>Everyone</dd></div>
+      <div><dt>Roll no.</dt><dd>101</dd></div>
+    </dl>
+  </div>
+  <p class="lead">An essay you can play with. Solve a few puzzles, mark an exam with a strict key, live four school years as someone else, then try to design a fairer test. It takes about twenty minutes, and nothing you do is saved or sent anywhere.</p>
 </header>
 
+<div class="page-body">
 <main id="main">
-  <section id="intro" class="chapter">
-    <h2>1. Two ways to think</h2>
-    <p class="film">Meet Ishaan. He is eight, he lives in Mumbai, and he is the hero of <cite>Taare Zameen Par</cite> (2007), Aamir Khan's film about a boy school has no idea what to do with. Letters and words won't make sense for him on the page. A maths question, on the other hand, can turn into a whole adventure inside his head. His teachers see a boy staring off into space. The film shows us where he actually went.</p>
-    <p>Some people think in a straight line. Step one, step two, step three, done. Others think more like a spider's web: they jump, link a cricket fact to a physics problem, wander off for a bit, and come back holding the answer. Neither is better. Most of us do both, depending on the day and the puzzle.</p>
-    <p>Indian schooling, built around a few very large exams, has strong opinions about which one counts. We will get to that. First, a few puzzles. Each one has more than one road. Pick whichever feels natural. There is no wrong road here, which is sort of the whole point.</p>
-    <p class="film-note">Quick note: Ishaan has dyslexia, a specific learning difference, and the film is about that. This essay is about something broader, minds that don't run in a straight line. Ishaan just happens to be a very good guide to both.</p>
+  <section id="intro" class="chapter" aria-labelledby="h-intro">
+    <div class="chapter-head">
+      <span class="num" aria-hidden="true">1</span>
+      <h2 id="h-intro">Two ways to think</h2>
+    </div>
+    <button class="doodle-btn" type="button" aria-pressed="false" aria-label="Doodle of Ishaan at a window. Press to see what he imagines.">
+    <svg class="doodle" viewBox="0 0 160 140" aria-hidden="true">
+        <g class="ink">
+          <path d="M30 14 L132 12 L134 104 L28 106 Z"/>
+          <path d="M81 13 L81 105 M29 60 L133 58"/>
+          <path d="M22 106 L142 104 L144 114 L20 115 Z"/>
+          <path d="M44 34 q6 -5 12 0 q6 -5 12 0"/>
+          <path d="M98 78 q5 -4 10 0 q5 -4 10 0"/>
+          <path d="M26 138 q-2 -22 14 -30 q14 -6 26 2 q10 8 8 28"/>
+          <path d="M37 108 q-4 -22 13 -26 q15 -2 18 14 q1 8 -3 13"/>
+          <path d="M38 96 q4 -12 16 -12 q10 1 14 10"/>
+        </g>
+        <g class="dream">
+          <circle class="planet" cx="58" cy="36" r="11"/>
+          <path class="ring" d="M40 40 Q58 28 76 32"/>
+          <path class="rocket" d="M100 92 L112 70 L118 76 Z"/>
+          <path class="flame" d="M101 92 L98 99 L105 95 Z"/>
+          <path class="fishy" d="M100 30 q10 -8 20 0 q-10 8 -20 0 Z M120 30 l6 -5 l0 10 Z"/>
+          <circle class="star" cx="44" cy="80" r="2"/><circle class="star" cx="122" cy="48" r="2"/><circle class="star" cx="70" cy="20" r="1.6"/>
+        </g>
+        <g class="red letters">
+          <text x="96" y="38" transform="rotate(-14 96 38)">b</text>
+          <text x="114" y="48" transform="rotate(18 114 48)">d</text>
+          <text x="50" y="86" transform="rotate(-24 50 86)" class="faint">p</text>
+          <text x="104" y="96" transform="rotate(30 104 96)">q</text>
+        </g>
+      </svg>
+      <span class="doodle-hint" aria-hidden="true">look closer?</span>
+    </button>
+    <figure class="cameo" data-who="ishaan"><figcaption>Ishaan, 8</figcaption></figure>
+    <p class="film" data-note="Ishaan">Meet Ishaan Awasthi. He is eight, he lives in Mumbai, and he is the boy at the centre of <cite>Taare Zameen Par</cite>, the 2007 film directed by Aamir Khan. Letters and words won't make sense for him on the page. Give him a maths question, though, and it turns into a whole adventure inside his head. His teachers see a boy staring out of the window. The film shows us where he went.</p>
+    <p>Some people think in a straight line. Step one, step two, step three, done. Others think like a spider's web. They jump, <button class="wander" id="w1" type="button" aria-expanded="false" aria-controls="side-1">link a cricket fact to a physics problem</button>, wander off for a bit and come back holding the answer. Neither is better. Most of us do both, depending on the day and the puzzle.</p>
+    <aside class="side-note" id="side-1" hidden>
+      <p>A real one: a bouncer and a ball you throw straight up are doing the same thing, falling along a curve called a parabola. Add spin and the air pushes the ball sideways. That push is the Magnus effect, the same reason a free kick bends round the wall.</p>
+      <p class="tally"></p>
+    </aside>
+    <p>Indian schooling is built around a few very large exams, and those exams have strong opinions about which kind counts. We will get there. First, some puzzles. Each one has more than one road, and none of the roads is wrong. That is sort of the point.</p>
+    <p class="aside-note">A note before we start: Ishaan has dyslexia, a specific learning difference, and the film is about that. This essay is about something wider, minds that don't run in a straight line. Ishaan is a good guide to both, so he will keep turning up.</p>
     <div class="sim loading" id="sim-intro"></div>
   </section>
 
-  <section id="exam" class="chapter">
-    <h2>2. The exam funnel</h2>
-    <p>Every year, lakhs of students write the same paper on the same day, and examiners mark stacks of answer sheets against a key: a list of the points, and often the exact words, a good answer should contain. That is fair in one way, because everyone is judged by the same list. It is unfair in another, because the list only knows one road.</p>
-    <p class="film">Ishaan meets this funnel early. He fails so often that he has to repeat Class 3. Nobody asks why. He is "a troublemaker", he "hates studying", and his father is sure it is plain laziness. The marks become the whole story about him, and the story is wrong.</p>
-    <p>Mark one answer yourself. Then meet an old friend from section 1 in exam clothes, and watch what the same rules do to a whole class.</p>
+  <section id="exam" class="chapter" aria-labelledby="h-exam">
+    <div class="chapter-head">
+      <span class="num" aria-hidden="true">2</span>
+      <h2 id="h-exam">The exam funnel</h2>
+    </div>
+    <svg class="doodle" viewBox="0 0 160 140" role="img" aria-label="Doodle: many dots poured into a funnel, only a few come out">
+      <g class="ink">
+        <path d="M22 30 Q80 44 140 28"/>
+        <path d="M22 30 Q50 60 72 84 L74 118"/>
+        <path d="M140 28 Q110 60 90 84 L88 118"/>
+        <path d="M74 118 Q81 122 88 118"/>
+      </g>
+      <g class="dots">
+        <circle class="b" cx="36" cy="14" r="4"/><circle class="m" cx="52" cy="20" r="4"/><circle class="b" cx="66" cy="10" r="4"/>
+        <circle class="m" cx="82" cy="18" r="4"/><circle class="b" cx="98" cy="9" r="4"/><circle class="m" cx="112" cy="19" r="4"/>
+        <circle class="b" cx="126" cy="12" r="4"/><circle class="m" cx="74" cy="30" r="4"/><circle class="b" cx="94" cy="30" r="4"/>
+        <circle class="b" cx="81" cy="132" r="4"/>
+      </g>
+      <g class="red"><path d="M118 92 l8 8 l14 -20"/><path d="M28 86 l14 14 M42 86 l-14 14"/></g>
+    </svg>
+    <p>Every year, lakhs of students write the same paper on the same day. Examiners then mark huge stacks of answer sheets against a key: a list of the points, and often <button class="wander" id="w2" type="button" aria-expanded="false" aria-controls="side-2">the exact words</button>, that a good answer should contain. That is fair in one way, because everyone is judged by the same list. It is unfair in another, because the list only knows one road.</p>
+    <aside class="side-note" id="side-2" hidden>
+      <p>To be fair to marking schemes: they exist so that thousands of examiners, in hundreds of towns, give the same answer the same mark. That is a real problem and a key solves it. The trouble starts when "the points" quietly turn into "the words".</p>
+      <p class="tally"></p>
+    </aside>
+    <figure class="cameo" data-who="father teacher"><figcaption>His father, and the red pen</figcaption></figure>
+    <p class="film" data-note="Ishaan">Ishaan meets this funnel early. He fails so often that he has to repeat Class 3. Nobody asks why. He is a troublemaker, he hates studying, and his father is sure it is plain laziness. The marks become the whole story of him, and the story is wrong.</p>
+    <p>Mark an answer yourself first. Then the water tank from the side quest comes back in exam clothes, and after that we watch the same rules sort a whole class.</p>
     <div class="sim loading" id="sim-exam"></div>
     <div class="sim loading" id="sim-timed"></div>
     <div class="sim loading" id="sim-class"></div>
     <div class="sim loading" id="sim-thinker"></div>
   </section>
 
-  <section id="cost" class="chapter">
-    <h2>3. What gets lost</h2>
-    <p>A mark is never just a number. Class 10 marks help decide your stream. Your stream decides which entrance exams you can sit. Those decide your college, and your college has a lot to say about the rest. A few marks at fifteen can echo for years.</p>
-    <p class="film">For Ishaan, the cost arrives fast. After one meeting with the principal, he is sent off to boarding school. Alone and scared, he goes quiet, and the boy who drew all the time can't put anything on the page. The marks did not just measure him. They took something away.</p>
-    <p>So instead of reading about it, live it. You will play one student through four school years, and make the kind of choices every Indian student will recognise.</p>
+  <section id="cost" class="chapter" aria-labelledby="h-cost">
+    <div class="chapter-head">
+      <span class="num" aria-hidden="true">3</span>
+      <h2 id="h-cost">What gets lost</h2>
+    </div>
+    <svg class="doodle" viewBox="0 0 160 140" role="img" aria-label="Doodle: a road splits at a signpost, one way says Science, the other says Other">
+      <g class="ink">
+        <path d="M70 138 Q74 100 78 80 Q60 50 26 34"/>
+        <path d="M92 138 Q90 104 92 84 Q108 56 140 40"/>
+        <path d="M84 80 L84 18"/>
+        <path d="M86 22 L130 18 L140 28 L130 38 L86 38 Z"/>
+        <path d="M82 44 L38 44 L28 54 L38 64 L82 62 Z"/>
+      </g>
+      <g class="hand">
+        <text x="92" y="33">Science</text>
+        <text x="42" y="59">Other</text>
+      </g>
+      <g class="red"><path d="M54 98 q8 -8 16 0 q-8 8 -16 0 Z"/><path d="M62 96 l0 -10"/></g>
+    </svg>
+    <p>A mark is never just a number. Class 10 marks help decide your stream. Your stream decides which entrance exams you can sit. Those decide your college, and your college has a lot to say about the rest. <button class="wander" id="w3" type="button" aria-expanded="false" aria-controls="side-3">A few marks at fifteen</button> can echo for years.</p>
+    <aside class="side-note" id="side-3" hidden>
+      <p>Thales, the pyramid-measuring man from the side quest, has his own story about this. The way Plato tells it, he was so busy looking at the stars that he fell into a well, and a servant girl laughed at him for missing what was at his feet. People who look up have been teased for over two thousand years. They also measured the pyramids.</p>
+      <p class="tally"></p>
+    </aside>
+    <p class="film" data-note="Ishaan">For Ishaan, the cost shows up fast. After one meeting with the principal, he is packed off to boarding school. Alone and scared, he goes quiet. The boy who drew on everything sits in art class and can't put anything on the page. The marks didn't only measure him. They took something away.</p>
+    <figure class="cameo" data-who="meera aarav"><figcaption>Meera and Aarav</figcaption></figure>
+    <p>Reading about it only goes so far, so play it. You are Meera. You get four school years and four choices, and every Indian student will recognise them.</p>
     <div class="sim loading" id="sim-cost"></div>
   </section>
 
-  <section id="fix" class="chapter">
-    <h2>4. What could change</h2>
-    <p>Complaining about exams is easy. Designing a better one is hard, because a fair exam still has to be marked for lakhs of students, by tired teachers, before results day. Policy is moving: the National Education Policy 2020 asks for assessment that tests understanding instead of rote recall. Turning that into an actual paper is the tricky part.</p>
-    <p class="film">In the film, the change starts with one person. Ram Shankar Nikumbh, a new art teacher played by Aamir Khan himself, looks at Ishaan's work instead of his marks, and sees a pattern where everyone else saw a lazy kid. He works out that Ishaan has dyslexia, then teaches him in a way that fits how his mind works. His reading improves, his marks improve, and so does everything else.</p>
-    <blockquote class="pull">A test can show you a mark. It takes a teacher to see the mind behind it.</blockquote>
-    <p>One great teacher can't be copied into every classroom. A better exam can at least stop getting in their way. Your turn. Build an assessment and try to hit three goals at once.</p>
+  <section id="fix" class="chapter" aria-labelledby="h-fix">
+    <div class="chapter-head">
+      <span class="num" aria-hidden="true">4</span>
+      <h2 id="h-fix">What could change</h2>
+    </div>
+    <svg class="doodle" viewBox="0 0 160 140" role="img" aria-label="Doodle: a paintbrush leaving a bright stroke">
+      <path class="paint" d="M14 112 Q50 82 80 100 T146 80"/>
+      <g class="ink">
+        <path d="M118 16 L132 26 L88 84 L78 78 Z"/>
+        <path d="M78 78 L88 84 Q84 98 70 104 Q62 106 64 98 Q70 92 78 78 Z"/>
+        <path d="M92 52 L104 60"/>
+      </g>
+      <g class="red"><path d="M24 30 l4 10 l10 2 l-8 6 l2 10 l-8 -6 l-8 6 l2 -10 l-8 -6 l10 -2 Z"/></g>
+    </svg>
+    <p>Complaining about exams is easy. Designing a better one is hard, because a fair exam still has to be marked for lakhs of students, by tired teachers, before results day. Policy is moving. The National Education Policy 2020 asks for assessment that tests understanding instead of rote recall. Turning that into an actual paper is the tricky part.</p>
+    <figure class="cameo" data-who="nikumbh"><figcaption>Mr Nikumbh, art teacher</figcaption></figure>
+    <p class="film" data-note="Nikumbh">In the film, the change starts with one person. Ram Shankar Nikumbh, a new art teacher played by Aamir Khan himself, looks at Ishaan's work instead of his marks. Where everyone else saw a lazy kid, he sees a pattern. He works out that Ishaan has dyslexia and teaches him in a way that fits how his mind works. The reading gets better. So do the marks, and so does everything else.</p>
+    <blockquote class="pull"><p>A test can show you a mark. It takes a teacher to see the mind behind it.</p></blockquote>
+    <p>One great teacher can't be copied into every classroom. A better exam can at least stop getting in their way. Your turn: build one, and try to hit three goals at once.</p>
     <div class="sim loading" id="sim-fix"></div>
+  </section>
+
+  <section id="end" class="chapter" aria-labelledby="h-end">
+    <div class="chapter-head">
+      <span class="num" aria-hidden="true">5</span>
+      <h2 id="h-end">The last scene</h2>
+    </div>
+    <svg class="doodle" viewBox="0 0 160 140" role="img" aria-label="Doodle: a painting on an easel with a first-prize ribbon">
+      <g class="ink">
+        <path d="M52 132 L72 20 M108 132 L88 20 M80 20 L80 132"/>
+        <path d="M36 30 L124 28 L126 96 L34 98 Z"/>
+        <path d="M42 84 Q62 58 80 76 Q96 60 118 82"/>
+      </g>
+      <circle class="sun" cx="102" cy="50" r="9"/>
+      <g class="red">
+        <circle cx="128" cy="104" r="13"/>
+        <path d="M120 114 L114 134 L122 128 L126 136 L128 116"/>
+        <text x="120" y="109">1st</text>
+      </g>
+    </svg>
+    <p class="film" data-note="Ishaan"><cite>Taare Zameen Par</cite> ends with an art contest at the school. Ishaan's painting wins. Nikumbh, who painted a portrait of Ishaan, comes second. The boy the system had written off was brilliant all along. The system just had no box to tick for it.</p>
+    <p>That is the whole essay in one scene. Here is everything you did on one card, and under it, the fine print.</p>
     <div class="sim loading" id="sim-wrap"></div>
-    <p class="film">Taare Zameen Par ends at a school art contest. The judges pick Ishaan's painting as the winner. Nikumbh, who painted a portrait of Ishaan, comes second. The kid the system had written off turns out to be brilliant, and he always was. The system just didn't have a box for it. That is the whole essay in one scene.</p>
     <div class="sim loading" id="sim-notes"></div>
   </section>
 </main>
 
-<footer><p>Made by <a href="https://senvor.dev">Senvor</a>.</p></footer>
+<footer>
+  <p>Written and built by <a href="https://senvor.dev">Senvor</a>. Plain HTML, CSS and JavaScript. <a href="https://github.com/Senvor/non-linear-thinkers">Source on GitHub</a>, MIT licence.</p>
+</footer>
+</div>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>
