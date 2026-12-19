@@ -14,11 +14,18 @@ An interactive explorable about how exam-first schooling treats minds that think
 
 ---
 
-> **Status: in progress.** The page and its four sections are set up, but the writing and the simulations are still to come.
+> **Status: playable.** All four sections have their writing and simulations, plus a recap card at the end. Feedback and fixes welcome.
 
 ## What is it?
 
-A scrollable essay with small simulations you can play with.
+A scrollable essay with small simulations you can play with:
+
+1. **Two ways to think** - four puzzles with more than one road, including a side quest you can only solve by wandering off and finding a clue.
+2. **The exam funnel** - mark a rainbow answer with a strict key, sit the side-quest puzzle again as a timed exam question, then watch a class of 100 get ranked (and re-ranked by what they actually know). A small card shows where your own choices sit on a line-to-web scale.
+3. **What gets lost** - *Be Meera*: play one student through four school years and two big gates, then replay as Aarav and compare. An optional panel lets you change the rules.
+4. **What could change** - drag assessment blocks onto an exam paper and try to hit three goals at once, then get a recap card of your run that you can save as an image.
+
+Sound effects are off by default (toggle at the top). Nothing you do is saved or sent anywhere.
 
 ## Why I Built It
 
@@ -55,6 +62,10 @@ non-linear-thinkers/
 ├── index.html          # the essay and its sections
 ├── css/style.css       # styles
 ├── js/main.js          # mounts each section's simulation
+├── js/model.js         # the simulated students, marking and pipeline maths
+├── js/state.js         # the reader's choices, in memory only
+├── js/ui.js            # shared helpers: count-ups, stamps, optional sound
+├── js/drag.js          # touch + mouse drag for cards
 ├── sims/               # one file per simulation
 ├── assets/preview.png  # README screenshot
 ├── CNAME               # custom domain for GitHub Pages
