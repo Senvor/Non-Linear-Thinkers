@@ -189,6 +189,9 @@ export function mountNotes(root) {
     ["ASER reports (Pratham): what children can actually read and do", "https://asercentre.org"],
     ["PARAKH: the national assessment centre set up under NEP 2020", "https://parakh.ncert.gov.in/"]
   ];
+  const watch = [
+    ["Taare Zameen Par (2007), directed by Aamir Khan: the film that runs through this essay", "https://en.wikipedia.org/wiki/Taare_Zameen_Par"]
+  ];
   const ol = make("ul");
   links.forEach(([text, href]) => {
     const li = make("li");
@@ -198,4 +201,15 @@ export function mountNotes(root) {
     ol.append(li);
   });
   root.append(ol);
+
+  root.append(make("h3", "Watch"));
+  const wl = make("ul");
+  watch.forEach(([text, href]) => {
+    const li = make("li");
+    const a = make("a", text);
+    a.href = href; a.target = "_blank"; a.rel = "noopener";
+    li.append(a);
+    wl.append(li);
+  });
+  root.append(wl);
 }

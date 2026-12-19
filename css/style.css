@@ -1022,3 +1022,27 @@ footer {
     scroll-behavior: auto !important;
   }
 }
+
+/* Taare Zameen Par thread */
+.film {
+  border-left: 3px solid var(--blue);
+  padding-left: 14px;
+}
+
+.film-note {
+  font-size: 0.9rem;
+  color: var(--dim);
+}
+
+.pull {
+  margin: 1.4em 0;
+  padding: 0.2em 0 0.2em 16px;
+  border-left: 4px solid var(--accent);
+  font-size: 1.25rem;
+  line-height: 1.4;
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .pull { font-size: 1.1rem; }
+}
