@@ -1,7 +1,5 @@
-// Each section mounts its own simulation from sims/.
-// Add a file like sims/exam.js that exports mount(el), then register it here.
 const sims = {
-  // "sim-exam": () => import("../sims/exam.js"),
+  "sim-intro": () => import("../sims/hook.js"),
 };
 
 for (const el of document.querySelectorAll(".sim")) {

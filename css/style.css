@@ -1,13 +1,132 @@
-:root{--bg:#121212;--fg:#ececec;--dim:#9a9a9a;--accent:#ff7a1a;--card:#1c1c1c;--max:720px}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:var(--accent)}
-.hero,.chapter,footer{max-width:var(--max);margin:0 auto;padding:0 20px}
-.hero{padding-top:18vh;padding-bottom:12vh}
-.kicker{color:var(--accent);text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;margin:0}
-h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin:.3em 0}
-.lead{color:var(--dim);font-size:1.15rem}
-.chapter{padding:10vh 20px}
-h2{font-size:1.6rem}
-.sim{min-height:320px;margin:2em 0;border-radius:14px;background:var(--card);display:flex;align-items:center;justify-content:center;color:var(--dim)}
-footer{padding:8vh 20px;color:var(--dim);font-size:.9rem}
+:root {
+  --bg: #121212;
+  --fg: #ececec;
+  --dim: #9a9a9a;
+  --accent: #ff7a1a;
+  --card: #1c1c1c;
+  --max: 720px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 18px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a {
+  color: var(--accent);
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  line-height: 1.15;
+  margin: 0.3em 0;
+}
+
+h2 {
+  font-size: 1.6rem;
+}
+
+.hero,
+.chapter,
+footer {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.hero {
+  padding-top: 18vh;
+  padding-bottom: 12vh;
+}
+
+.kicker {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.lead {
+  color: var(--dim);
+  font-size: 1.15rem;
+}
+
+.chapter {
+  padding: 10vh 20px;
+}
+
+footer {
+  padding: 8vh 20px;
+  color: var(--dim);
+  font-size: 0.9rem;
+}
+
+.sim {
+  min-height: 320px;
+  margin: 2em 0;
+  border-radius: 14px;
+  background: var(--card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dim);
+}
+
+#sim-intro {
+  display: block;
+  padding: 24px;
+  color: var(--fg);
+}
+
+#sim-intro h3 {
+  margin-top: 0;
+}
+
+#sim-intro button {
+  margin: 0 8px 8px 0;
+  padding: 10px 16px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--fg);
+  background: transparent;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#sim-intro button:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+#sim-intro button:focus-visible {
+  outline: 3px solid var(--fg);
+  outline-offset: 2px;
+}
+
+#sim-intro button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+#sim-intro div p {
+  margin: 0.4em 0;
+  animation: fade-in 0.3s ease;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  #sim-intro { padding: 16px; }
+}
