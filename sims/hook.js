@@ -152,6 +152,7 @@ export function mount(root) {
       const b = board();
       out.prepend(b.wrap);
       await writeSteps(b, SIDE.stuck);
+      if (explore.disabled) return;
       live.textContent = "The straight road is stuck. Try going exploring.";
       explore.classList.add("nudge");
       explore.focus();
@@ -223,6 +224,14 @@ export function mount(root) {
       "the only way in was a fact about a pyramid from 2,600 years ago, found while wandering.";
     root.append(p);
     root.append(make("p", "Remember that tank. It comes back in the next section, dressed as an exam question, and the exam has opinions about wandering.", "note"));
+    const again = make("div", "", "row");
+    again.append(button("Play the puzzles again", () => {
+      choices.length = 0;
+      sideFirst = null;
+      cardsTried = 0;
+      showPuzzle(0, true);
+    }, "ghost"));
+    root.append(again);
     if (!reducedMotion()) await wait(50);
   }
 }

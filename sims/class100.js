@@ -47,6 +47,7 @@ export function mount(root) {
     const dots = new Map();
     let rows = [];
     let focusIdx = 0;
+    let firstReveal = "";
 
     STUDENTS.forEach(s => {
       const d = make("button", "", "dot " + (isNonLinear(s) ? "non" : "lin"));
@@ -172,6 +173,12 @@ export function mount(root) {
       } else {
         tTop.set(sum.topNonLinear);
         tTop.label.textContent = "Non-linear in the top 20";
+        if (firstReveal) {
+          const today = Object.keys(TODAY).every(k => rules[k] === TODAY[k]);
+          reveal.textContent = today
+            ? firstReveal
+            : `Under your rules, ${sum.topNonLinear} of the top 20 are non-linear. Under today's rules it was ${first.topNonLinear}, and ranked by what they actually know it would be ${FAIR_TOP}.`;
+        }
       }
       tLin.set(sum.avgLinear);
       tNon.set(sum.avgNonLinear);
@@ -200,9 +207,10 @@ export function mount(root) {
       const [lo, hi] = GUESSES.find(g => g[0] === guess).slice(1);
       const n = first.topNonLinear;
       const hit = n >= lo && n <= hi;
-      reveal.textContent = `You guessed ${guess}. The answer is ${n}. ${n === 0 ? "Not one." : ""} ${hit ? "Good instinct." : ""} ` +
-        `Ranked by what they actually know, ${FAIR_TOP} of the top 20 would be orange. The exam turned ${FAIR_TOP} into ${n}.`;
+      reveal.textContent = [`You guessed ${guess}. The answer is ${n}.`, n === 0 ? "Not one." : "", hit ? "Good instinct." : "",
+        `Ranked by what they actually know, ${FAIR_TOP} of the top 20 would be orange. The exam turned ${FAIR_TOP} into ${n}.`].filter(Boolean).join(" ");
       reveal.classList.add("big");
+      firstReveal = reveal.textContent;
     })();
 
     subscribe(youLine);

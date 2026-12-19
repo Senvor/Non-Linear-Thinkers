@@ -345,10 +345,6 @@ h2::after {
   color: var(--ink-soft);
 }
 
-.aside-note::first-line {
-  color: var(--ink);
-}
-
 .pull {
   padding-left: var(--s5);
   border-left: 3px solid var(--red);

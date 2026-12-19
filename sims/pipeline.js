@@ -71,7 +71,8 @@ export function mount(root) {
   let refreshWhatIf = () => {};
   const live = make("p", "", "sr-only", { "aria-live": "polite" });
   const game = make("div", "", "game");
-  root.append(make("h3", "Be Meera"), live, game);
+  const title = make("h3", "Be Meera");
+  root.append(title, live, game);
   const whatIf = make("details", "", "what-if");
   root.append(whatIf);
   start("Meera");
@@ -82,6 +83,7 @@ export function mount(root) {
     const picks = [];
     let prep = P.start.prep, und = P.start.und;
     game.textContent = "";
+    title.textContent = `Be ${name}`;
     const intro = make("div", "", "player");
     intro.append(face(name), make("p", `You are ${name}. ${P.blurb} Four school years, four choices. Everyone can see your marks. Your real understanding stays hidden, the way it does in real life.`));
     const meters = make("div", "", "meters");

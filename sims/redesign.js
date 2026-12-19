@@ -60,6 +60,7 @@ export function mount(root) {
   root.classList.add("stack");
   const picked = new Set(["written"]);
   const stamped = new Set();
+  let touched = false;
 
   root.append(make("h3", "Build your own assessment"));
   root.append(make("p", "Drag blocks onto the exam paper, or tap a block to add or remove it. Some blocks make marks fairer, some are cheap to run, and the written exam is cheap and consistent but rewards keywords. Hit all three goals at once:"));
@@ -114,6 +115,7 @@ export function mount(root) {
 
   function toggle(id) {
     picked.has(id) ? picked.delete(id) : picked.add(id);
+    touched = true;
     sound.click();
     update();
   }
@@ -175,7 +177,7 @@ export function mount(root) {
     } else {
       note.textContent = "Keep going.";
     }
-    setRun("design", {
+    if (touched) setRun("design", {
       blocks: BLOCKS.filter(b => picked.has(b.id)).map(b => b.label),
       match: e.match, mislabelled: e.mislabelled, drift: e.drift, work: e.work, goals: hits
     });

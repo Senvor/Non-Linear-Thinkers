@@ -14,8 +14,6 @@ An interactive explorable about how exam-first schooling treats minds that think
 
 ---
 
-> **Status: playable.** All four sections have their writing and simulations, plus a recap card at the end. Feedback and fixes welcome.
-
 ## What is it?
 
 A scrollable essay, styled like a school exercise book, with small simulations you can play with. The film *Taare Zameen Par* (2007) runs through it as an example: Ishaan, the boy everyone calls lazy, and Nikumbh, the teacher who finally sees how his mind works.
