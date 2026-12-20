@@ -71,7 +71,7 @@ non-linear-thinkers/
 ├── js/walker.js        # the little Ishaan who walks down the margin
 ├── fonts/              # Fraunces, Source Sans 3 and Caveat (self-hosted)
 ├── sims/               # one file per simulation
-├── assets/           # README screenshot, favicon, share image, photos
+├── assets/             # README screenshot, favicon, share image, photos
 ├── CNAME               # custom domain for GitHub Pages
 └── LICENSE
 ```
