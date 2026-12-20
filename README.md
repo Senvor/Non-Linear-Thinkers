@@ -6,9 +6,11 @@
 
 An interactive explorable about how exam-first schooling treats minds that think in jumps, links and side quests.
 
-**[Live Preview](https://nonlinearthinkers.senvor.dev)**
+![Hackatime](https://hackatime.hackclub.com/api/v1/badge/U0B4TE3MN1G/Senvor/non-linear-thinkers)
 
-[![Non-Linear Thinkers](assets/preview.png)](https://nonlinearthinkers.senvor.dev)
+**[Website](https://nonlinearthinkers.senvor.dev)**
+
+<a href="https://nonlinearthinkers.senvor.dev"><img src="assets/preview.png" alt="Non-Linear Thinkers title card" width="720" /></a>
 
 </div>
 
@@ -26,8 +28,6 @@ A scrollable essay, styled like a school exercise book, with small simulations y
 
 Small extras: a tiny Ishaan walks down the margin as you read (tap him), some phrases open side quests, and the window doodle in section 1 shows what Ishaan imagines. Sound is on by default and the mute button remembers your choice.
 
-The drawings of the characters are original illustrations inspired by the film, not film stills or likenesses of the actors.
-
 ## Why I Built It
 
 I made this for [Hack Club Explorables](https://explorables.hackclub.com), a program where you build an explorable essay, basically an essay you can play with.
@@ -38,7 +38,7 @@ I didn't want to just write another rant about it. With small interactive simula
 
 ## How to Use It
 
-Open the [live site](https://nonlinearthinkers.senvor.dev), or run it locally:
+Open the [website](https://nonlinearthinkers.senvor.dev), or run it locally:
 
 ```
 git clone https://github.com/Senvor/non-linear-thinkers.git
@@ -54,8 +54,6 @@ Then open http://localhost:8000.
 - **Fonts** - Fraunces, Source Sans 3 and Caveat (SIL Open Font License), self-hosted
 - **ES modules** - one JavaScript file per section
 - **GitHub Pages** - hosting
-
-All visuals are drawn with code (HTML elements and CSS). No images, art or audio were AI-generated.
 
 ## Project Structure
 
@@ -73,16 +71,18 @@ non-linear-thinkers/
 ├── js/walker.js        # the little Ishaan who walks down the margin
 ├── fonts/              # Fraunces, Source Sans 3 and Caveat (self-hosted)
 ├── sims/               # one file per simulation
-├── assets/            # README screenshot, favicon, share image
+├── assets/           # README screenshot, favicon, share image, photos
 ├── CNAME               # custom domain for GitHub Pages
 └── LICENSE
 ```
 
-## About the model
+## Good to know
 
-Every student, mark and cutoff in this project is simulated. It shows a mechanism and is not real data about real students or boards. The numbers are the author's assumptions. See the last section of the site for what the model leaves out.
+- **It's a model, not real data.** Every student, mark and cutoff is simulated from my own assumptions. It shows how the system works, not real numbers for real students or boards. The last section of the site says what the model leaves out.
+- **Nothing leaves your browser.** Your choices are kept in memory only, and the mute button is the only thing saved.
+- **No AI-made art or audio.** The photos are from Wikimedia Commons (credited below), and everything else is drawn with code.
 
-## Sources and credits
+## Credits
 
 - National Education Policy 2020, Ministry of Education, India
 - ASER reports, Pratham
