@@ -2262,3 +2262,8 @@ footer p {
 @media (min-width: 1100px) {
   .doodle-btn { width: 196px; margin-right: -110px; }
 }
+
+/* Narrow screens: the sound button sits in the bottom-left corner, so Ishaan stands just above it */
+@media (max-width: 1099px) {
+  .walker { bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
+}
