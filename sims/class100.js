@@ -31,17 +31,21 @@ export function mount(root) {
   intro.append(make("p", `Here are 100 simulated students. ${NON.length} of them are non-linear thinkers (orange); the rest are linear thinkers (blue). On real understanding the two groups are close: ${AVG_NON} for non-linear and ${AVG_LIN} for linear, on average, out of 100. So in a perfectly fair ranking, about ${FAIR_TOP} of the top 20 would be orange.`));
   intro.append(make("p", "Under today's exam rules, how many of the top 20 are non-linear?", "step-title"));
   const row = make("div", "", "row", { role: "group", "aria-label": "Your guess" });
-  GUESSES.forEach(([label]) => row.append(button(label, () => { sound.click(); build(label); })));
+  GUESSES.forEach(([label]) => row.append(button(label, () => { if (guessed) return; sound.click(); start(label); })));
   intro.append(row);
   root.append(intro);
+  // The class is on screen from the start, seated in roll-number order; the guess sorts it.
+  let guessed = false;
+  let start = () => {};
+  build();
 
-  function build(guess) {
-    intro.remove();
+  function build() {
     const reveal = make("p", "", "reveal", { "aria-live": "polite" });
     const legend = make("p", "Rank runs left to right, top to bottom: the top 20 are the first two rows. A red ring means \"labelled weak\" (bottom 30). A white centre means that student actually understands more than the class median. Tap or click a dot for its story.", "small");
     const grid = make("div", "", "grid", { role: "group", "aria-label": "100 students, in rank order. Use arrow keys to move between them." });
     const top20 = make("div", "", "top20", { "aria-hidden": "true" });
     top20.append(make("span", "top 20"));
+    top20.hidden = true;
     grid.append(top20);
     const detail = make("p", "Pick a dot to see who it is.", "detail", { "aria-live": "polite" });
     const dots = new Map();
@@ -53,13 +57,13 @@ export function mount(root) {
       const d = make("button", "", "dot " + (isNonLinear(s) ? "non" : "lin"));
       d.type = "button";
       d.tabIndex = -1;
-      d.addEventListener("click", () => { focusIdx = rankIndex(s.id); select(s); });
+      d.addEventListener("click", () => { if (!guessed) return; focusIdx = rankIndex(s.id); select(s); });
       grid.append(d);
       dots.set(s.id, d);
     });
     grid.addEventListener("keydown", e => {
       const moves = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 10, ArrowUp: -10, Home: -100, End: 100 };
-      if (!(e.key in moves)) return;
+      if (!guessed || !(e.key in moves)) return;
       e.preventDefault();
       focusIdx = Math.max(0, Math.min(99, focusIdx + moves[e.key]));
       const s = order()[focusIdx];
@@ -80,7 +84,7 @@ export function mount(root) {
     fairBtn.setAttribute("aria-pressed", "false");
     fairRow.append(fairBtn);
 
-    root.append(reveal, legend, grid, detail, stats, you, fairRow);
+    root.append(grid);
 
     const knobBox = make("div", "", "knobs");
     knobBox.append(make("p", "Now change the rules and watch the class reshuffle:", "step-title"));
@@ -113,7 +117,6 @@ export function mount(root) {
       button("Reset to today's rules", () => { Object.assign(rules, TODAY); cb.checked = false; syncKnobs(); setMode("exam", true); })
     );
     knobBox.append(btns);
-    root.append(knobBox);
 
     const order = () => (mode === "fair" ? FAIR : rows.map(r => r.s));
     const rankIndex = id => order().findIndex(s => s.id === id);
@@ -198,20 +201,28 @@ export function mount(root) {
     rows = runClass(STUDENTS, rules);
     const first = summary(rows);
     tTop.set(0); tLin.set(0); tNon.set(0); tMis.set(0);
-    reveal.textContent = `You guessed ${guess}. The class sits down in roll-number order. Marking...`;
 
-    (async () => {
-      await wait(reducedMotion() ? 0 : 700);
-      update(true);
-      sound.stamp();
-      const [lo, hi] = GUESSES.find(g => g[0] === guess).slice(1);
-      const n = first.topNonLinear;
-      const hit = n >= lo && n <= hi;
-      reveal.textContent = [`You guessed ${guess}. The answer is ${n}.`, n === 0 ? "Not one." : "", hit ? "Good instinct." : "",
-        `Ranked by what they actually know, ${FAIR_TOP} of the top 20 would be orange. The exam turned ${FAIR_TOP} into ${n}.`].filter(Boolean).join(" ");
-      reveal.classList.add("big");
-      firstReveal = reveal.textContent;
-    })();
+    start = guess => {
+      guessed = true;
+      intro.remove();
+      top20.hidden = false;
+      grid.before(reveal, legend);
+      grid.after(detail, stats, you, fairRow, knobBox);
+      reveal.textContent = `You guessed ${guess}. Marking...`;
+
+      (async () => {
+        await wait(reducedMotion() ? 0 : 700);
+        update(true);
+        sound.stamp();
+        const [lo, hi] = GUESSES.find(g => g[0] === guess).slice(1);
+        const n = first.topNonLinear;
+        const hit = n >= lo && n <= hi;
+        reveal.textContent = [`You guessed ${guess}. The answer is ${n}.`, n === 0 ? "Not one." : "", hit ? "Good instinct." : "",
+          `Ranked by what they actually know, ${FAIR_TOP} of the top 20 would be orange. The exam turned ${FAIR_TOP} into ${n}.`].filter(Boolean).join(" ");
+        reveal.classList.add("big");
+        firstReveal = reveal.textContent;
+      })();
+    };
 
     subscribe(youLine);
   }
