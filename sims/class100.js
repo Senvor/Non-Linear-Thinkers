@@ -28,7 +28,7 @@ export function mount(root) {
 
   root.append(make("h3", "Class of 100"));
   const intro = make("div");
-  intro.append(make("p", `Here are 100 simulated students. ${NON.length} of them are non-linear thinkers (orange); the rest are linear thinkers (blue). On real understanding the two groups are close: ${AVG_NON} for non-linear and ${AVG_LIN} for linear, on average, out of 100. So in a perfectly fair ranking, about ${FAIR_TOP} of the top 20 would be orange.`));
+  intro.append(make("p", `Here are 100 simulated students. ${NON.length} of them are non-linear thinkers (orange); the rest are linear thinkers (blue). On real understanding the two groups are close: ${AVG_NON} for non-linear and ${AVG_LIN} for linear, on average, out of 100. So if we ranked the class only by what each student really understands, ${FAIR_TOP} of the top 20 places would go to orange students.`));
   intro.append(make("p", "Under today's exam rules, how many of the top 20 are non-linear?", "step-title"));
   const row = make("div", "", "row", { role: "group", "aria-label": "Your guess" });
   GUESSES.forEach(([label]) => row.append(button(label, () => { if (guessed) return; sound.click(); start(label); })));
