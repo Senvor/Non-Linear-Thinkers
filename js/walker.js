@@ -1,4 +1,4 @@
-// A small Ishaan who walks down the margin as you read.
+// A small Ishaan who sits in the bottom-left corner and walks on the spot as you read.
 // His pencil trail runs straight through the exam sections and wanders in the curious ones.
 // Everything moves with transform (walker) or stroke-dashoffset (trail), once per frame at most.
 
@@ -117,9 +117,7 @@ export function mountWalker() {
     const first = trails[0].top;
     const visible = docY >= first + 40;
     btn.classList.toggle("away", !visible);
-    btn.style.transform = `translate3d(${(x - geo.size / 2).toFixed(1)}px, 0, 0)`;
-    if (lastX !== null && Math.abs(x - lastX) > 0.4) flip.classList.toggle("left", x < lastX);
-    lastX = x;
+    // Ishaan stays put in the corner; only his pose, walk cycle and trail follow the reading.
     const p = cur.ch.id;
     if (p !== pose) {
       pose = p;

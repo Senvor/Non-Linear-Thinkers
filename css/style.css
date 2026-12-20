@@ -1759,8 +1759,9 @@ footer p {
   --w: 46px;
   position: fixed;
   z-index: 24;
-  left: 0;
-  top: calc(46% - var(--w) * 0.6);
+  /* parked in the bottom-left corner; he still walks, changes pose and talks as you read */
+  left: 14px;
+  bottom: 14px;
   width: var(--w);
   height: calc(var(--w) * 1.12);
   padding: 0;
