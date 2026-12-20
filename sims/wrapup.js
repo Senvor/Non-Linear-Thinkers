@@ -2,13 +2,13 @@ import { make, button, sound } from "../js/ui.js";
 import { thinker, getRun, subscribe } from "../js/state.js";
 import { lean } from "./thinker.js";
 
-// [what, author, licence, licence url, file page]
+// [what, author, licence, licence url, file page, background removed?]
 const CREDITS = [
-  ["Darsheel Safary (Ishaan)", "Bollywood Hungama", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:DarsheelSafary.jpg"],
-  ["Aamir Khan (Mr Nikumbh)", "Bollywood Hungama", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:AamirKhan.jpg"],
-  ["Kitchen funnel", "Donovan Govan", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Kitchen_Funnel.jpg"],
+  ["Darsheel Safary (Ishaan)", "Bollywood Hungama", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:DarsheelSafary.jpg", true],
+  ["Aamir Khan (Mr Nikumbh)", "Bollywood Hungama", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:AamirKhan.jpg", true],
+  ["Kitchen funnel", "Donovan Govan", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Kitchen_Funnel.jpg", true],
   ["Finger signpost at a fork in the road, Hardcake Hall", "Roger Templeman", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", "https://commons.wikimedia.org/wiki/File:Finger_signpost_at_fork_in_road_at_Hardcake_Hall_-_geograph.org.uk_-_7724976.jpg"],
-  ["Used wooden paintbrushes", "dejankrsmanovic", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Various_Used_Wooden_Paintbrushes_-_41511977320.jpg"],
+  ["Used wooden paintbrushes", "dejankrsmanovic", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Various_Used_Wooden_Paintbrushes_-_41511977320.jpg", true],
   ["Wilf Perreault painting in his studio", "Wilf Perreault", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Wilf-_painting_in_his_studio_2007_sm.jpg"]
 ];
 
@@ -232,13 +232,13 @@ export function mountNotes(root) {
   root.append(wl);
   root.append(make("h3", "Photo credits"));
   const cl = make("ul", "", "credits");
-  CREDITS.forEach(([what, by, lic, licUrl, page]) => {
+  CREDITS.forEach(([what, by, lic, licUrl, page, cut]) => {
     const li = make("li");
     const a = make("a", what);
     a.href = page; a.target = "_blank"; a.rel = "noopener";
     const l = make("a", lic);
     l.href = licUrl; l.target = "_blank"; l.rel = "noopener";
-    li.append(a, document.createTextNode(` by ${by}, `), l, document.createTextNode(", via Wikimedia Commons."));
+    li.append(a, document.createTextNode(` by ${by}, `), l, document.createTextNode(`, via Wikimedia Commons${cut ? "; background removed" : ""}.`));
     cl.append(li);
   });
   root.append(cl);

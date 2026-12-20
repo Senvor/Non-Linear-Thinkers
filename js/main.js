@@ -94,7 +94,7 @@ doodles.forEach(d => {
     btn.addEventListener("click", () => {
       const on = btn.getAttribute("aria-pressed") !== "true";
       btn.setAttribute("aria-pressed", on ? "true" : "false");
-      btn.querySelector(".doodle-hint").textContent = on ? "what Ishaan sees" : "look closer?";
+      btn.querySelector(".doodle-hint").textContent = on ? "what he sees out there" : "tap: where did he go?";
       wiggle();
       sound.tick();
     });

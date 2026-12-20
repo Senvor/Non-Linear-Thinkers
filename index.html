@@ -57,34 +57,47 @@
       <span class="num" aria-hidden="true">1</span>
       <h2 id="h-intro">Two ways to think</h2>
     </div>
-    <button class="doodle-btn" type="button" aria-pressed="false" aria-label="Doodle of Ishaan at a window. Press to see what he imagines.">
-    <svg class="doodle" viewBox="0 0 160 140" aria-hidden="true">
+    <button class="doodle-btn" type="button" aria-pressed="false" aria-label="Doodle of Ishaan at his school desk, staring out of the classroom window while the letters in his notebook jumble. Press to see what he imagines out there.">
+    <svg class="doodle" viewBox="0 0 160 150" aria-hidden="true">
+        <!-- the classroom window: what everyone else sees -->
         <g class="ink">
-          <path d="M30 14 L132 12 L134 104 L28 106 Z"/>
-          <path d="M81 13 L81 105 M29 60 L133 58"/>
-          <path d="M22 106 L142 104 L144 114 L20 115 Z"/>
-          <path d="M44 34 q6 -5 12 0 q6 -5 12 0"/>
-          <path d="M98 78 q5 -4 10 0 q5 -4 10 0"/>
-          <path d="M26 138 q-2 -22 14 -30 q14 -6 26 2 q10 8 8 28"/>
-          <path d="M37 108 q-4 -22 13 -26 q15 -2 18 14 q1 8 -3 13"/>
-          <path d="M38 96 q4 -12 16 -12 q10 1 14 10"/>
+          <path d="M28 8 L134 7 L135 80 L27 81 Z"/>
+          <path d="M81 8 L81 80 M28 44 L134 43"/>
+          <path d="M20 81 L142 80 L143 88 L19 89 Z"/>
         </g>
+        <g class="ink view">
+          <path d="M36 32 q2 -8 10 -6 q4 -7 12 -2 q8 -1 7 6 q2 3 -2 4 l-25 0 q-5 -1 -2 -2 z"/>
+          <path d="M112 80 L112 62 M112 66 l-6 -5 M112 64 l5 -4"/>
+          <path d="M100 58 q-6 -10 4 -14 q4 -10 14 -4 q10 0 8 10 q4 8 -6 10 q-8 4 -20 -2 z"/>
+          <path d="M44 72 l10 -8 l8 6 l10 -10 l6 12"/>
+        </g>
+        <circle class="sun view" cx="116" cy="22" r="7"/>
+        <!-- what Ishaan sees once you look closer -->
         <g class="dream">
-          <circle class="planet" cx="58" cy="36" r="11"/>
-          <path class="ring" d="M40 40 Q58 28 76 32"/>
-          <path class="rocket" d="M100 92 L112 70 L118 76 Z"/>
-          <path class="flame" d="M101 92 L98 99 L105 95 Z"/>
-          <path class="fishy" d="M100 30 q10 -8 20 0 q-10 8 -20 0 Z M120 30 l6 -5 l0 10 Z"/>
-          <circle class="star" cx="44" cy="80" r="2"/><circle class="star" cx="122" cy="48" r="2"/><circle class="star" cx="70" cy="20" r="1.6"/>
+          <circle class="planet" cx="56" cy="26" r="10"/>
+          <path class="ring" d="M38 30 Q56 18 74 22"/>
+          <path class="fishy" d="M98 24 q10 -8 20 0 q-10 8 -20 0 Z M118 24 l6 -5 l0 10 Z"/>
+          <path class="rocket" d="M98 72 L110 50 L116 56 Z"/>
+          <path class="flame" d="M99 72 L96 79 L103 75 Z"/>
+          <circle class="star" cx="42" cy="66" r="2"/><circle class="star" cx="126" cy="40" r="2"/><circle class="star" cx="70" cy="58" r="1.6"/>
+        </g>
+        <!-- Ishaan from behind at his desk, his notebook open -->
+        <g class="ink">
+          <path d="M6 132 L154 131"/>
+          <path d="M40 112 a13 13 0 1 0 26 0 a13 13 0 1 0 -26 0"/>
+          <path d="M40 108 l3 -7 l3 5 l3 -7 l3 6 l3 -7 l3 6 l3 -6 l3 7"/>
+          <path d="M26 148 q2 -20 27 -22 q25 2 27 22"/>
+          <path d="M92 131 L98 118 L122 117 L128 130"/>
+          <path d="M110 117 L110 131"/>
         </g>
         <g class="red letters">
-          <text x="96" y="38" transform="rotate(-14 96 38)">b</text>
-          <text x="114" y="48" transform="rotate(18 114 48)">d</text>
-          <text x="50" y="86" transform="rotate(-24 50 86)" class="faint">p</text>
-          <text x="104" y="96" transform="rotate(30 104 96)">q</text>
+          <text x="88" y="112" transform="rotate(-14 88 112)">b</text>
+          <text x="120" y="112" transform="rotate(18 120 112)">d</text>
+          <text x="130" y="96" transform="rotate(-24 130 96)" class="faint">p</text>
+          <text x="102" y="96" transform="rotate(30 102 96)">q</text>
         </g>
       </svg>
-      <span class="doodle-hint" aria-hidden="true">look closer?</span>
+      <span class="doodle-hint" aria-hidden="true">tap: where did he go?</span>
     </button>
     <figure class="cameo" data-who="ishaan"><figcaption>Ishaan, 8</figcaption></figure>
     <p class="film" data-note="Ishaan">Meet Ishaan Awasthi. He is eight, he lives in Mumbai, and he is the boy at the centre of <cite>Taare Zameen Par</cite>, the 2007 film directed by Aamir Khan. Letters and words won't make sense for him on the page. Give him a maths question, though, and it turns into a whole adventure inside his head. His teachers see a boy staring out of the window. The film shows us where he went.</p>
@@ -103,7 +116,7 @@
       <span class="num" aria-hidden="true">2</span>
       <h2 id="h-exam">The exam funnel</h2>
     </div>
-    <img class="doodle photo" src="assets/photos/funnel.webp" alt="A plastic kitchen funnel: a wide mouth narrowing to a thin spout" loading="lazy" decoding="async">
+    <figure class="doodle photo cutout"><img src="assets/photos/funnel.webp" alt="A plastic kitchen funnel: a wide mouth narrowing to a thin spout" loading="lazy" decoding="async"><figcaption>Lakhs go in. A few come out.</figcaption></figure>
     <p>Every year, lakhs of students write the same paper on the same day. Examiners then mark huge stacks of answer sheets against a key: a list of the points, and often <button class="wander" id="w2" type="button" aria-expanded="false" aria-controls="side-2">the exact words</button>, that a good answer should contain. That is fair in one way, because everyone is judged by the same list. It is unfair in another, because the list only knows one road.</p>
     <aside class="side-note" id="side-2" hidden>
       <p>To be fair to marking schemes: they exist so that thousands of examiners, in hundreds of towns, give the same answer the same mark. That is a real problem and a key solves it. The trouble starts when "the points" quietly turn into "the words".</p>
@@ -123,7 +136,7 @@
       <span class="num" aria-hidden="true">3</span>
       <h2 id="h-cost">What gets lost</h2>
     </div>
-    <img class="doodle photo" src="assets/photos/signpost.webp" alt="A finger signpost where a country road forks in two" loading="lazy" decoding="async">
+    <figure class="doodle photo"><img src="assets/photos/signpost.webp" alt="A finger signpost where a country road forks in two" loading="lazy" decoding="async"><figcaption>Science this way. Everything else, that way.</figcaption></figure>
     <p>A mark is never just a number. Class 10 marks help decide your stream. Your stream decides which entrance exams you can sit. Those decide your college, and your college has a lot to say about the rest. <button class="wander" id="w3" type="button" aria-expanded="false" aria-controls="side-3">A few marks at fifteen</button> can echo for years.</p>
     <aside class="side-note" id="side-3" hidden>
       <p>Thales, the pyramid-measuring man from the side quest, has his own story about this. The way Plato tells it, he was so busy looking at the stars that he fell into a well, and a servant girl laughed at him for missing what was at his feet. People who look up have been teased for over two thousand years. They also measured the pyramids.</p>
@@ -140,7 +153,7 @@
       <span class="num" aria-hidden="true">4</span>
       <h2 id="h-fix">What could change</h2>
     </div>
-    <img class="doodle photo" src="assets/photos/paintbrushes.webp" alt="A row of used paintbrushes with paint still on their bristles" loading="lazy" decoding="async">
+    <figure class="doodle photo cutout"><img src="assets/photos/paintbrushes.webp" alt="A row of used paintbrushes with paint still on their bristles" loading="lazy" decoding="async"><figcaption>Ishaan's way in: paint.</figcaption></figure>
     <p>Complaining about exams is easy. Designing a better one is hard, because a fair exam still has to be marked for lakhs of students, by tired teachers, before results day. Policy is moving. The National Education Policy 2020 asks for assessment that tests understanding instead of rote recall. Turning that into an actual paper is the tricky part.</p>
     <figure class="cameo" data-who="nikumbh"><figcaption>Mr Nikumbh, art teacher</figcaption></figure>
     <p class="film" data-note="Nikumbh">In the film, the change starts with one person. Ram Shankar Nikumbh, a new art teacher played by Aamir Khan himself, looks at Ishaan's work instead of his marks. Where everyone else saw a lazy kid, he sees a pattern. He works out that Ishaan has dyslexia and teaches him in a way that fits how his mind works. The reading gets better. So do the marks, and so does everything else.</p>
@@ -154,7 +167,7 @@
       <span class="num" aria-hidden="true">5</span>
       <h2 id="h-end">The last scene</h2>
     </div>
-    <img class="doodle photo" src="assets/photos/easel.webp" alt="A painter at his easel in a studio full of finished paintings" loading="lazy" decoding="async">
+    <figure class="doodle photo"><img src="assets/photos/easel.webp" alt="A painter at his easel in a studio full of finished paintings" loading="lazy" decoding="async"><figcaption>First prize, in the end.</figcaption></figure>
     <p class="film" data-note="Ishaan"><cite>Taare Zameen Par</cite> ends with an art contest at the school. Ishaan's painting wins. Nikumbh, who painted a portrait of Ishaan, comes second. The boy the system had written off was brilliant all along. The system just had no box to tick for it.</p>
     <p>That is the whole essay in one scene. Here is everything you did on one card, and under it, the fine print.</p>
     <div class="sim loading" id="sim-wrap"></div>

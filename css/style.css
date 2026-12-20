@@ -2081,6 +2081,8 @@ footer p {
 
 .doodle-btn[aria-pressed="true"] .dream { opacity: 1; }
 .doodle-btn[aria-pressed="true"] .letters { opacity: 0; }
+.doodle .view { transition: opacity 0.4s ease; }
+.doodle-btn[aria-pressed="true"] .view { opacity: 0; }
 
 .doodle-btn[aria-pressed="true"] .dream .rocket,
 .doodle-btn[aria-pressed="true"] .dream .flame {
@@ -2206,13 +2208,25 @@ footer p {
 
 /* Real photos in place of doodles and portraits: taped-in snapshots */
 .doodle.photo {
-  aspect-ratio: 160 / 140;
-  object-fit: cover;
-  padding: 5px;
+  margin: 0;
+  padding: 5px 5px 0;
   background: #fff;
   border: 1px solid rgba(0, 0, 0, 0.12);
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
   transform: rotate(-2deg);
+}
+.doodle.photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 160 / 140;
+  object-fit: cover;
+}
+/* what the photo stands for, written under it like a caption on a snapshot */
+.doodle.photo figcaption {
+  padding: 4px 2px 6px;
+  font: 700 1.05rem/1.15 var(--hand);
+  color: var(--red);
+  text-align: center;
 }
 .cameo .portrait.photo {
   display: block;
@@ -2226,3 +2240,25 @@ footer p {
   transform: rotate(1.5deg);
 }
 .credits { font-size: 0.95rem; }
+
+/* Photos read bigger than the doodles they replaced, so they stay visible beside the text */
+.doodle.photo { width: 196px; }
+.cameo:has(.photo) { width: 168px; }
+/* Cut-out photos (background removed): no snapshot frame, just a soft shadow on the page */
+.doodle.photo.cutout { padding: 0; background: none; border: 0; box-shadow: none; }
+.doodle.photo.cutout img { aspect-ratio: auto; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.22)); }
+.cameo .portrait.photo { padding: 0; background: none; border: 0; box-shadow: none; aspect-ratio: auto; object-fit: contain; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.22)); }
+@media (min-width: 1100px) {
+  .doodle.photo { width: 196px; margin-right: -110px; }
+}
+@media (max-width: 1099px) {
+  .doodle.photo { width: 150px; }
+  .cameo:has(.photo) { width: 140px; }
+}
+@media (max-width: 700px) {
+  .doodle.photo { width: 120px; }
+  .cameo:has(.photo) { width: 112px; }
+}
+@media (min-width: 1100px) {
+  .doodle-btn { width: 196px; margin-right: -110px; }
+}
