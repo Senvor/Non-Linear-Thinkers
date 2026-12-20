@@ -89,6 +89,19 @@ Every student, mark and cutoff in this project is simulated. It shows a mechanis
 - PARAKH, national assessment centre under NEP 2020
 - Format inspired by Nicky Case's explorable explanations (blog.ncase.me)
 
+### Photo credits
+
+All from Wikimedia Commons, used unmodified apart from resizing:
+
+- Darsheel Safary (Ishaan): Bollywood Hungama, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0), [file](https://commons.wikimedia.org/wiki/File:DarsheelSafary.jpg)
+- Aamir Khan (Mr Nikumbh): Bollywood Hungama, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0), [file](https://commons.wikimedia.org/wiki/File:AamirKhan.jpg)
+- Kitchen funnel: Donovan Govan, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0), [file](https://commons.wikimedia.org/wiki/File:Kitchen_Funnel.jpg)
+- Finger signpost at a fork in the road, Hardcake Hall: Roger Templeman, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0), [file](https://commons.wikimedia.org/wiki/File:Finger_signpost_at_fork_in_road_at_Hardcake_Hall_-_geograph.org.uk_-_7724976.jpg)
+- Used wooden paintbrushes: dejankrsmanovic, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0), [file](https://commons.wikimedia.org/wiki/File:Various_Used_Wooden_Paintbrushes_-_41511977320.jpg)
+- Wilf Perreault painting in his studio: Wilf Perreault, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), [file](https://commons.wikimedia.org/wiki/File:Wilf-_painting_in_his_studio_2007_sm.jpg)
+
+The photos keep their own licences above; the MIT License covers the code and text only.
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE). You're free to use, modify, and share it, as long as the original copyright notice is kept.

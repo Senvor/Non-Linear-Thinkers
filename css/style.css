@@ -2203,3 +2203,26 @@ footer p {
 }
 
 .answer-label{margin:.9rem 0 .2rem;font-family:"Caveat",cursive;font-size:1.15rem;color:#c0392b}
+
+/* Real photos in place of doodles and portraits: taped-in snapshots */
+.doodle.photo {
+  aspect-ratio: 160 / 140;
+  object-fit: cover;
+  padding: 5px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+  transform: rotate(-2deg);
+}
+.cameo .portrait.photo {
+  display: block;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transform: rotate(1.5deg);
+}
+.credits { font-size: 0.95rem; }

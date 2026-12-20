@@ -1,4 +1,4 @@
-// Original illustrations of the people in the essay, drawn as inline SVG.
+// The people in the essay: real photos for Ishaan and Nikumbh, original inline-SVG drawings for the rest.
 // Loose ink lines over a slightly offset colour wash, like a sketch coloured in.
 // Inspired by Taare Zameen Par's characters by role and props, not by the actors' faces.
 
@@ -97,6 +97,13 @@ export function portrait(who) {
   return svg;
 }
 
+// Real photos, freely licensed (CC BY 3.0, Bollywood Hungama via Wikimedia Commons), of the actors who played
+// Ishaan and Nikumbh. Credited in the last section and the README. Everyone else stays drawn.
+const PHOTOS = {
+  ishaan: { src: "assets/photos/ishaan-darsheel-safary.webp", alt: "Darsheel Safary, who played Ishaan, in 2008, smiling in a red cap." },
+  nikumbh: { src: "assets/photos/nikumbh-aamir-khan.webp", alt: "Aamir Khan, who played Mr Nikumbh, in 2008." }
+};
+
 // Fill every <figure class="cameo" data-who="..."> on the page.
 export function mountCameos() {
   document.querySelectorAll(".cameo[data-who]").forEach(fig => {
@@ -111,6 +118,12 @@ export function mountCameos() {
         f.removeAttribute("aria-hidden");
         f.setAttribute("aria-label", `Drawing of ${name}, one of the two students you play in section 3.`);
         box.append(f);
+      } else if (PHOTOS[w]) {
+        const img = document.createElement("img");
+        img.className = "portrait photo";
+        img.src = PHOTOS[w].src; img.alt = PHOTOS[w].alt;
+        img.loading = "lazy"; img.decoding = "async";
+        box.append(img);
       } else {
         const s = portrait(w);
         if (s) box.append(s);
