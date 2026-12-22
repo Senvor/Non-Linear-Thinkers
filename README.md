@@ -80,6 +80,7 @@ non-linear-thinkers/
 
 - **It's a model, not real data.** Every student, mark and cutoff is simulated from my own assumptions. It shows how the system works, not real numbers for real students or boards. The last section of the site says what the model leaves out.
 - **Nothing leaves your browser.** Your choices are kept in memory only, and the mute button is the only thing saved.
+- **AI helped with the code.** I used an AI assistant to help write, explain and test parts of the code.
 - **No AI-made art or audio.** The photos are from Wikimedia Commons (credited below), and everything else is drawn with code.
 
 ## Credits

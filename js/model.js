@@ -116,7 +116,7 @@ export function rankYou(scale, students, rules, seed = 1) {
 // A gate's mark mixes them: kw is how much of the mark comes from exact keywords and steps.
 export const PIPE_RULES = { boardsKw: 0.7, streamCut: 60, entranceKw: 0.85, seatCut: 70, scienceBoost: 8 };
 
-export const gateMark = (prep, und, kw) => clamp((kw * prep + (1 - kw) * und) / 100) * 100;
+export const gateMark = (prep, und, kw) => Math.round(clamp((kw * prep + (1 - kw) * und) / 100) * 100);
 
 // p = { prepB, undB, prepE, undE }: state at boards time and at entrance time (before any stream bonus)
 export function runPipeline(p, rules = PIPE_RULES) {

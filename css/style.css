@@ -558,7 +558,7 @@ footer p {
   margin: 0;
 }
 
-.stack button:hover:not(:disabled) {
+.stack button:hover:not(:disabled):not(.on) {
   background: var(--shade);
 }
 

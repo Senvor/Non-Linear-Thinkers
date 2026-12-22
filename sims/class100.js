@@ -87,7 +87,7 @@ export function mount(root) {
     root.append(grid);
 
     const knobBox = make("div", "", "knobs");
-    knobBox.append(make("p", "Now change the rules and watch the class reshuffle:", "step-title"));
+    knobBox.append(make("p", "Now change the rules and watch the class reshuffle. One knob on its own barely moves the top 20, so try two or three:", "step-title"));
     KNOBS.forEach(k => {
       const wrap = make("label", "", "knob");
       const val = make("b");

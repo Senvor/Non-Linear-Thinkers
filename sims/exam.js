@@ -7,9 +7,9 @@ const RUBRIC = [
   { rule: "Mentions refraction", exact: ["refraction", "refracted", "refracts"],
     ideas: ["bends", "bend", "bent", "bending"] },
   { rule: "Mentions dispersion", exact: ["dispersion", "dispersed", "disperses"],
-    ideas: ["splits", "split", "different amount", "each colour", "each color", "prism", "spreads"] },
+    ideas: ["splits", "split", "different amount", "each colour", "each color", "prism", "spread", "separate"] },
   { rule: "Mentions total internal reflection", exact: ["total internal reflection", "internal reflection"],
-    ideas: ["back of the drop", "bounces", "reflects off", "reflected", "reflects"] }
+    ideas: ["back of the drop", "bounce", "bouncing", "reflect"] }
 ];
 
 const ANSWERS = {
