@@ -41,7 +41,7 @@ I didn't want to just write another rant about it. With small interactive simula
 Open the [website](https://nonlinearthinkers.senvor.dev), or run it locally:
 
 ```
-git clone https://github.com/Senvor/non-linear-thinkers.git
+git clone https://github.com/Senvor/Non-Linear-Thinkers.git
 cd non-linear-thinkers
 python -m http.server 8000
 ```
