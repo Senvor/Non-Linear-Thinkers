@@ -10,7 +10,7 @@ An interactive explorable about how exam-first schooling treats minds that think
 
 **[Website](https://nonlinearthinkers.senvor.dev)**
 
-<a href="https://nonlinearthinkers.senvor.dev"><img src="assets/preview.png" alt="Non-Linear Thinkers title card" width="720" /></a>
+<a href="https://nonlinearthinkers.senvor.dev"><img src="assets/preview.png" alt="Non-Linear Thinkers title card" width="800" /></a>
 
 </div>
 
