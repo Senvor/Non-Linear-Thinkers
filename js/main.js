@@ -5,6 +5,7 @@ import { mountWalker } from "./walker.js";
 const sims = {
   "sim-intro": () => import("../sims/hook.js"),
   "sim-exam": () => import("../sims/exam.js"),
+  "sim-examiner": () => import("../sims/examiner.js"),
   "sim-timed": () => import("../sims/timed.js"),
   "sim-class": () => import("../sims/class100.js"),
   "sim-thinker": () => import("../sims/thinker.js"),

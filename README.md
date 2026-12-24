@@ -21,7 +21,7 @@ An interactive explorable about how exam-first schooling treats minds that think
 A scrollable essay, styled like a school exercise book, with small simulations you can play with. The film *Taare Zameen Par* (2007) runs through it as an example: Ishaan, the boy everyone calls lazy, and Nikumbh, the teacher who finally sees how his mind works.
 
 1. **Two ways to think** - four puzzles with more than one road, on a chalkboard, including a side quest you can only solve by wandering off and finding a clue.
-2. **The exam funnel** - mark a rainbow answer with a strict key, sit the side-quest puzzle again as a timed exam question, then watch a class of 100 get ranked (and re-ranked by what they actually know). A sticky note shows where your own choices sit on a line-to-web scale.
+2. **The exam funnel** - mark a rainbow answer with a strict key, race the clock as the examiner, sit the side-quest puzzle again as a timed exam question, then watch a class of 100 get ranked (and re-ranked by what they actually know). A sticky note shows where your own choices sit on a line-to-web scale.
 3. **What gets lost** - *Be Meera*: play one student through four school years and two big gates, then replay as Aarav and compare. An optional panel lets you change the rules.
 4. **What could change** - drag assessment blocks onto an exam paper and try to hit three goals at once.
 5. **The last scene** - a recap card of your run that you can save as an image, plus the fine print.

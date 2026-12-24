@@ -2267,3 +2267,20 @@ footer p {
 @media (max-width: 1099px) {
   .walker { bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
 }
+
+
+/* Layout fixes */
+.stack .recap + .row { margin-top: var(--s4); }
+.sim { clear: right; }
+.stack .grid { margin-left: auto; margin-right: auto; }
+.wander { border-bottom: 0; text-decoration: underline dotted var(--marigold) 2px; text-underline-offset: 5px; }
+.stack .compare td .pen { display: block; }
+@media (min-width: 701px) {
+  #sim-fix .stats { grid-template-columns: repeat(5, 1fr); }
+}
+@media (min-width: 1100px) {
+  .cameo:has(.photo) { margin-right: -104px; }
+}
+@media (max-width: 1099px) {
+  .cameo { clear: right; }
+}
