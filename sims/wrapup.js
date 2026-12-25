@@ -14,11 +14,16 @@ function recapData() {
   const meera = getRun("meera");
   const aarav = getRun("aarav");
   const design = getRun("design");
-  return { t, meera, aarav, design };
+  return { t, meera, aarav, design, road: getRun("road") };
 }
 
-function recapLines({ t, meera, aarav, design }) {
+// The road drawn on the cover, as an SVG/canvas path inside a w by h box
+const roadPath = (road, w, h, x = 0, y = 0) =>
+  road.points.map((p, i) => `${i ? "L" : "M"}${(x + p.x * w).toFixed(1)} ${(y + p.y * h).toFixed(1)}`).join("");
+
+function recapLines({ t, meera, aarav, design, road }) {
   const out = [];
+  out.push(["Your road", road ? `Reached the answer. A strict key gave it ${road.marks} out of 10.` : "Not drawn yet. It is on the cover."]);
   out.push(["Where you sit", t ? `${Math.round(t.scale * 100)} on the line-to-web scale (0 = line, 100 = web), from ${t.count} choice${t.count === 1 ? "" : "s"}` : "No choices yet. Play the puzzles at the top."]);
   if (meera) {
     out.push(["Your Meera", `${meera.science ? "Science" : "Other stream"}, ${meera.seat ? "won a seat" : "no seat"}. Understanding ${Math.round(meera.p.undE)}, entrance marks ${Math.round(meera.entrance)}.`]);
@@ -57,6 +62,11 @@ export function mount(root) {
     const d = recapData();
     card.textContent = "";
     card.append(make("p", "Non-linear thinkers: my run", "eyebrow"));
+    if (d.road) {
+      const pic = make("div", "", "recap-road");
+      pic.innerHTML = `<svg viewBox="0 0 600 150" aria-hidden="true"><path d="${roadPath(d.road, 600, 150)}"/></svg>`;
+      card.append(pic);
+    }
     const track = make("div", "", "scale-track small-track");
     const marker = make("div", "", "scale-marker");
     marker.style.left = (d.t ? d.t.scale * 100 : 50) + "%";
@@ -123,6 +133,11 @@ export function mount(root) {
     ctx.fillStyle = "#1f2638"; ctx.font = `700 50px ${display}`;
     let y = wrap(ctx, "Why is India's education system so bad for non-linear thinkers?", L, 196, W - L - 90, 60);
 
+    if (d.road) {
+      ctx.strokeStyle = "#2a5caa"; ctx.lineWidth = 6; ctx.lineJoin = "round"; ctx.lineCap = "round";
+      ctx.stroke(new Path2D(roadPath(d.road, W - L - 90, 220, L, y - 20)));
+      y += 220;
+    }
     y += 50;
     const x0 = L + 20, x1 = W - 110;
     ctx.strokeStyle = "#1f2638"; ctx.lineWidth = 3;

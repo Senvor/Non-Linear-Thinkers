@@ -1,11 +1,13 @@
 import { sound, setPressed } from "./ui.js";
 
 const sims = {
+  "sim-road": () => import("../sims/road.js"),
   "sim-intro": () => import("../sims/hook.js"),
   "sim-exam": () => import("../sims/exam.js"),
   "sim-examiner": () => import("../sims/examiner.js"),
   "sim-timed": () => import("../sims/timed.js"),
   "sim-class": () => import("../sims/class100.js"),
+  "sim-mark": () => import("../sims/onemark.js"),
   "sim-cost": () => import("../sims/pipeline.js"),
   "sim-fix": () => import("../sims/redesign.js"),
   "sim-wrap": () => import("../sims/wrapup.js"),
@@ -31,6 +33,11 @@ if (toggle) {
     toggle.setAttribute("aria-label", on ? "Sound is on. Press to mute." : "Sound is off. Press to turn it on.");
   };
   show(sound.on);
+  // On phones there is no margin on the cover, so the button waits until the essay starts
+  const hero = document.querySelector(".hero");
+  if (hero && "IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => toggle.classList.toggle("on-cover", e.isIntersecting)).observe(hero);
+  }
   toggle.addEventListener("click", () => {
     const on = sound.toggle();
     show(on);

@@ -1,6 +1,7 @@
 import { make, button, typer, sound, wait, reducedMotion } from "../js/ui.js";
 import { draggable } from "../js/drag.js";
 import { signal } from "../js/state.js";
+import { sunScene } from "./sun.js";
 
 const PUZZLES = [
   {
@@ -46,10 +47,6 @@ const SIDE = {
     { id: "radar", text: "A cricket ball's speed is measured by bouncing radio waves off it.",
       miss: "That measures speed, not height. Try another card." }
   ],
-  solve: ["Shadows! At any moment, every shadow is the same multiple of its object's height.",
-    "Stand the ruler up: 1 m tall, 1.5 m shadow.",
-    "Pace out the tank's shadow: 12 m.",
-    "12 ÷ 1.5 = 8"],
   answer: "8 m"
 };
 
@@ -183,7 +180,7 @@ export function mount(root) {
     shelf.querySelector("button").focus();
 
     let solved = false;
-    async function useCard(c, card) {
+    function useCard(c, card) {
       if (solved) return;
       cardsTried++;
       sound.click();
@@ -196,20 +193,19 @@ export function mount(root) {
         return;
       }
       solved = true;
-      shelf.querySelectorAll("button").forEach(b => { b.disabled = true; });
+      shelf.querySelectorAll("button").forEach(b => { b.disabled = true; if (b !== card) b.remove(); });
       card.classList.add("picked");
       slot.textContent = "";
-      const b = board();
-      slot.append(b.wrap);
-      await writeSteps(b, SIDE.solve);
-      slot.append(make("p", `Answer: the tank is ${SIDE.answer} tall.`, "answer"));
-      sound.ding();
-      signal("side", sideFirst === "explore" ? 1 : 0.4,
-        sideFirst === "explore" ? "Side quest: went exploring first" : "Side quest: tried the straight road first, then explored");
-      const next = button("See what happened", summary);
-      slot.append(next);
-      live.textContent = `Answer: ${SIDE.answer}.`;
-      next.focus();
+      slot.append(make("p", "That's the one. Shadows can measure things you can't climb."));
+      const scene = sunScene(() => {
+        scene.append(make("p", `The stick's shadow is as long as the stick, so the tank's shadow is as long as the tank: ${SIDE.answer}.`, "answer"));
+        signal("side", sideFirst === "explore" ? 1 : 0.4,
+          sideFirst === "explore" ? "Side quest: went exploring first" : "Side quest: tried the straight road first, then explored");
+        scene.append(button("See what happened", summary));
+        live.textContent = `Answer: ${SIDE.answer}.`;
+      });
+      area.after(scene);
+      scene.querySelector("input").focus();
     }
   }
 

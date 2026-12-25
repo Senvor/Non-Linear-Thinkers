@@ -1882,3 +1882,56 @@ footer p {
   #sim-examiner .compare th:last-child { font-size: 0; }
   #sim-examiner .compare th:last-child::after { content: "Gets it?"; font-size: 0.85rem; }
 }
+
+/* Cover toy: draw your own road */
+.hero { padding-top: 56px; padding-bottom: 48px; }
+.hero .lead { margin-top: var(--s5); }
+#sim-road { max-width: 40rem; margin: var(--s4) 0 0; padding: var(--s4) var(--s5); border: 0; border-radius: 12px; }
+#sim-road .row { margin: var(--s3) 0 0; }
+.road-say { min-height: 1.55em; font-weight: 600; }
+.stack .road-area { position: relative; height: 200px; background: #fff; border: 1px solid var(--rule); border-radius: 6px; }
+.road-area svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.road-in, .road-out { fill: none; stroke: var(--blue); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.road-out { stroke: var(--red); }
+.road-key { fill: rgba(47, 122, 70, 0.14); stroke: var(--green); stroke-dasharray: 5 5; opacity: 0; transition: opacity 0.4s ease; }
+.road-area.marked .road-key { opacity: 1; }
+.road-dot { fill: #fff; stroke: var(--ink); stroke-width: 3; }
+.road-label { position: absolute; top: calc(50% + 16px); transform: translateX(-50%); font-size: 0.85rem; font-weight: 600; pointer-events: none; }
+.road-label.q { left: 10%; }
+.road-label.a { left: 90%; }
+.stack button.road-pen { position: absolute; width: 44px; height: 44px; min-height: 0; margin: -22px 0 0 -22px; padding: 0; background: rgba(42, 92, 170, 0.16); border: 0; border-radius: 50%; cursor: grab; touch-action: none; }
+.stack button.road-pen:hover:not(:disabled):not(.on) { background: rgba(42, 92, 170, 0.28); }
+.road-pen::before { content: ""; position: absolute; inset: 13px; background: var(--blue); border-radius: 50%; }
+.road-pen:active { cursor: grabbing; }
+.stack .road-score { margin: var(--s3) 0 0; font: 700 2rem/1.2 var(--display); }
+
+/* Tank puzzle: the sun you can drag */
+.sun-scene { margin-top: var(--s4); }
+.sun-scene svg { display: block; width: 100%; max-width: 580px; margin: var(--s2) auto; }
+.sun-scene .s-ground, .sun-scene .s-line { fill: none; stroke: var(--chalk); stroke-width: 2.5; stroke-linecap: round; }
+.sun-scene .s-tank { fill: #3f5a4c; stroke: var(--chalk); stroke-width: 2.5; stroke-linejoin: round; }
+.sun-scene .s-shadow { fill: none; stroke: #0f1a14; stroke-width: 9; }
+.sun-scene .s-ray { fill: none; stroke: #f3d36b; stroke-width: 1.4; stroke-dasharray: 4 5; opacity: 0.75; }
+.sun-scene .s-sun { fill: #f3d36b; cursor: grab; }
+.sun-scene .s-sun circle { touch-action: none; }
+.sun-scene text { fill: var(--chalk-soft); font: 600 12px var(--body); text-anchor: middle; }
+.stack .sun-read { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sun-scene.solved .s-shadow { stroke: #f3d36b; opacity: 0.55; }
+
+/* One mark: a sentence you can drag */
+#sim-mark { max-width: var(--measure); margin: 0 0 var(--lh); padding: 0; background: none; border: 0; font-size: inherit; line-height: var(--lh); }
+#sim-mark p { margin: 0; }
+#sim-mark b.yes { color: var(--green); }
+#sim-mark b.no { color: var(--red); }
+.mark-control { white-space: nowrap; }
+.drag-num { display: inline-block; min-width: 2.2em; font-weight: 700; color: var(--blue); text-align: center; border-bottom: 2px dashed var(--blue); cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+#sim-mark button { width: 28px; height: 28px; margin: 0 4px; padding: 0; font: 700 1rem/1 var(--body); color: var(--blue); background: var(--sheet); border: 1.5px solid var(--blue); border-radius: 50%; cursor: pointer; }
+#sim-mark button:hover { color: var(--sheet); background: var(--blue); }
+
+.recap-road path { fill: none; stroke: var(--blue); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.recap-road svg { display: block; width: 100%; }
+@media (max-width: 700px) {
+  .hero { padding-top: 40px; }
+  .sound-toggle.on-cover { display: none; }
+  #sim-road { margin: var(--s4) 0 0; padding: var(--s4); }
+}
