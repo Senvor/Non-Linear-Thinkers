@@ -82,6 +82,14 @@ non-linear-thinkers/
 - **AI helped with the code.** I used an AI assistant to help write, explain and test parts of the code.
 - **No AI-made art or audio.** Everything you see and hear is made with code.
 
+## What I Learned
+
+- Turning an argument into small simulations people can play with
+- Writing an essay that people actually want to scroll through
+- Building each simulation as its own plain JavaScript file
+- Finding and citing real sources, like CBSE examiner instructions
+- Cutting stuff: removing extras made the whole thing clearer
+
 ## Credits
 
 - National Education Policy 2020, Ministry of Education, India
