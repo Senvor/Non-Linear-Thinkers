@@ -37,14 +37,14 @@ const PUZZLES = [
 
 const SIDE = {
   question: "How tall is the school water tank? You have a 1 m ruler, it is a sunny afternoon, and climbing is not allowed.",
-  stuck: ["Hold the ruler against the tank: 1 m.", "Now climb up to measure the next metre...", "Not allowed. Also, the watchman is looking at you.", "The straight road ends here."],
+  stuck: ["Hold the ruler against the tank: 1 m.", "Now climb up to measure the next metre...", "Not allowed.", "The straight road ends here."],
   cards: [
     { id: "bees", text: "Honeybees dance to tell each other where flowers are, using the sun as a compass.",
-      miss: "Lovely fact. The tank does not care about bees. Try another card." },
+      miss: "True, but it doesn't help with the tank. Try another card." },
     { id: "thales", text: "About 2,600 years ago, Thales measured an Egyptian pyramid without climbing it. He waited for the moment when his shadow was exactly as long as he was tall.",
       right: true },
     { id: "radar", text: "A cricket ball's speed is measured by bouncing radio waves off it.",
-      miss: "Fast ball, slow tank. Not this one. Try another card." }
+      miss: "That measures speed, not height. Try another card." }
   ],
   solve: ["Shadows! At any moment, every shadow is the same multiple of its object's height.",
     "Stand the ruler up: 1 m tall, 1.5 m shadow.",
@@ -223,7 +223,7 @@ export function mount(root) {
       "Every road gave the right answer. And the tank puzzle had no straight road at all: " +
       "the only way in was a fact about a pyramid from 2,600 years ago, found while wandering.";
     root.append(p);
-    root.append(make("p", "Remember that tank. It comes back in the next section, dressed as an exam question, and the exam has opinions about wandering.", "note"));
+    root.append(make("p", "Remember that tank. It comes back in the next section as an exam question.", "note"));
     const again = make("div", "", "row");
     again.append(button("Play the puzzles again", () => {
       choices.length = 0;

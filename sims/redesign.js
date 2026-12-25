@@ -10,7 +10,7 @@ export const DRIFT_GOAL = 3;
 
 export const BLOCKS = [
   { id: "written", label: "Written exam (keywords)", work: 1, scale: 5, bias: 1,
-    blurb: "Cheap, fast, consistent. Also the thing that got us here.",
+    blurb: "Cheap, fast, consistent. Rewards exact words.",
     mark: (s, r, partial) => scoreStudent(s, { keywordShare: 0.8, time: 0.8, openness: 0.1, coaching: 40, partialCredit: partial }, r) },
   { id: "open", label: "Open-ended questions", work: 3, scale: 3, bias: 3,
     blurb: "Explain it your way. Slower to mark, and markers can disagree.",

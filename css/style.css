@@ -324,37 +324,9 @@ h2::after {
   margin: 0 0 var(--lh);
 }
 
-.chapter > p.film {
-  position: relative;
-}
-
-.chapter > p.film::before {
-  content: attr(data-note);
-  position: absolute;
-  right: calc(100% + 34px);
-  top: -2px;
-  width: 6.5rem;
-  font: 700 1.45rem/1 var(--hand);
-  color: var(--red);
-  text-align: right;
-  transform: rotate(-5deg);
-}
-
 .aside-note {
   font-size: 0.95rem;
   color: var(--ink-soft);
-}
-
-.pull {
-  padding-left: var(--s5);
-  border-left: 3px solid var(--red);
-}
-
-.pull p {
-  margin: 0;
-  font: 600 1.45rem/var(--lh) var(--display);
-  font-style: italic;
-  font-variation-settings: "opsz" 40;
 }
 
 /* Section doodles */
@@ -476,32 +448,6 @@ footer p {
   content: "Loading...";
   color: var(--ink-soft);
 }
-
-/* a strip of tape holding each sheet in */
-#sim-exam::before,
-#sim-timed::before,
-#sim-class::before,
-#sim-cost::before,
-#sim-fix::before,
-#sim-wrap::before {
-  content: "";
-  position: absolute;
-  top: -12px;
-  left: 50%;
-  width: 96px;
-  height: 24px;
-  margin-left: -48px;
-  background: rgba(232, 219, 180, 0.75);
-  border-left: 1px dashed rgba(150, 130, 90, 0.3);
-  border-right: 1px dashed rgba(150, 130, 90, 0.3);
-  transform: rotate(-2deg);
-  pointer-events: none;
-}
-
-#sim-timed::before,
-#sim-cost::before { left: 22%; transform: rotate(3deg); }
-#sim-class::before,
-#sim-wrap::before { left: 78%; transform: rotate(-3deg); }
 
 .stack h3 {
   margin: 0 0 var(--s3);
@@ -1081,21 +1027,6 @@ footer p {
   vertical-align: middle;
 }
 
-/* ---- Where you sit: a sticky note ---- */
-
-#sim-thinker {
-  max-width: 34rem;
-  background: #fbeba5;
-  border: 0;
-  border-radius: 2px 2px 18px 2px;
-  box-shadow: 0 14px 20px -16px rgba(60, 40, 10, 0.7);
-  transform: rotate(-0.6deg);
-}
-
-#sim-thinker h3 {
-  font: 700 1.7rem/1.15 var(--hand);
-}
-
 .scale-track {
   position: relative;
   height: 2px;
@@ -1128,8 +1059,7 @@ footer p {
   transition: left 0.8s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 
-.scale-marker.dim,
-.thinker.empty-state .scale-marker {
+.scale-marker.dim {
   opacity: 0.35;
 }
 
@@ -1143,17 +1073,6 @@ footer p {
 
 .scale-ends span:last-child {
   text-align: right;
-}
-
-.stack .evidence {
-  margin: var(--s2) 0 0;
-  padding-left: 1.2em;
-  color: var(--ink-soft);
-  font-size: 0.88rem;
-}
-
-#sim-thinker .you-line {
-  background: rgba(255, 255, 255, 0.45);
 }
 
 /* ---- Be Meera: a report card ---- */
@@ -1501,13 +1420,6 @@ footer p {
   margin-top: 18px;
 }
 
-.stack .closing {
-  margin: var(--s6) 0 var(--s2);
-  font: 600 1.4rem/1.35 var(--display);
-  font-style: italic;
-  font-variation-settings: "opsz" 40;
-}
-
 /* ---- The fine print: no sheet, just footnotes on the page ---- */
 
 #sim-notes {
@@ -1545,9 +1457,6 @@ footer p {
 /* ---- Wide screens: notes in the margin ---- */
 
 @media (max-width: 1099px) {
-  .chapter > p.film::before {
-    display: none;
-  }
 
   .num {
     position: static;
@@ -1605,10 +1514,6 @@ footer p {
     font-size: 2.15rem;
   }
 
-  .pull p {
-    font-size: 1.22rem;
-  }
-
   .doodle {
     width: 92px;
     margin-left: var(--s3);
@@ -1640,7 +1545,6 @@ footer p {
   .stack .meters { grid-template-columns: 1fr; }
   .stack .exam-paper { position: static; order: -1; min-height: 140px; }
   .stack .stats { grid-template-columns: 1fr 1fr; }
-  .stack .closing { font-size: 1.2rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1717,7 +1621,6 @@ footer p {
   background: linear-gradient(to top right, transparent 46%, var(--red) 46% 54%, transparent 54%);
 }
 
-/* Page turn: each chapter starts a fresh page */
 .chapter + .chapter {
   box-shadow: inset 0 14px 14px -14px rgba(60, 40, 10, 0.35);
 }
@@ -1725,232 +1628,6 @@ footer p {
 .chapter-head {
   transform-origin: 50% 0;
   transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.5s ease;
-}
-
-.chapter-head.unturned {
-  opacity: 0;
-  transform: perspective(700px) rotateX(-55deg) translateY(-6px);
-}
-
-/* Margin trail and the walking Ishaan */
-.trail {
-  position: absolute;
-  left: 0;
-  top: 0;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.trail path {
-  fill: none;
-  stroke: #8f8a7c;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-dasharray: 1000;
-  opacity: 0.55;
-}
-
-.trail .twigs {
-  stroke-dasharray: none;
-  opacity: 0.35;
-}
-
-.walker {
-  --w: 46px;
-  position: fixed;
-  z-index: 24;
-  /* parked in the bottom-left corner; he still walks, changes pose and talks as you read */
-  left: 14px;
-  bottom: 14px;
-  width: var(--w);
-  height: calc(var(--w) * 1.12);
-  padding: 0;
-  background: none;
-  border: 0;
-  cursor: pointer;
-  transition: opacity 0.3s ease;
-  will-change: transform;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.walker.away {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.walker svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.walker .w-flip {
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-}
-
-.walker .w-flip.left {
-  transform: scaleX(-1);
-}
-
-.walker .w-flip.left text {
-  display: none;
-}
-
-.walker .w-head { fill: #f0cda6; stroke: var(--ink); stroke-width: 1.4; }
-.walker .w-hair { fill: #2b2b33; }
-.walker .w-eye { fill: var(--ink); }
-.walker .w-shirt { fill: #9cc3e6; stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
-.walker .w-tie { fill: #d9482b; }
-.walker .w-leg { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; transform-box: fill-box; transform-origin: 50% 0; }
-.walker .w-mouth { fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-linecap: round; display: none; }
-.walker .prop { display: none; fill: #fffcf4; stroke: var(--ink); stroke-width: 1.3; stroke-linejoin: round; }
-.walker .prop text { font: 700 11px var(--hand); fill: var(--red); stroke: none; }
-.walker .prop .red { stroke: var(--red); fill: none; }
-.walker .prop .paint { fill: var(--marigold); stroke: none; }
-.walker .prop .streak { fill: none; stroke: var(--marigold); stroke-width: 3; stroke-linecap: round; }
-.walker .p-cost rect { fill: #a5683a; }
-
-.walker[data-pose="intro"] .m-curious,
-.walker[data-pose="exam"] .m-sad,
-.walker[data-pose="cost"] .m-sad,
-.walker[data-pose="fix"] .m-smile,
-.walker[data-pose="end"] .m-smile,
-.walker[data-pose="intro"] .p-intro,
-.walker[data-pose="exam"] .p-exam,
-.walker[data-pose="cost"] .p-cost,
-.walker[data-pose="fix"] .p-fix,
-.walker[data-pose="end"] .p-end {
-  display: inline;
-}
-
-.walker[data-pose="intro"] .p-intro text {
-  animation: drift 3s ease-in-out infinite alternate;
-}
-
-.walker[data-pose="intro"] .p-intro text:nth-child(2) { animation-delay: -1s; }
-.walker[data-pose="intro"] .p-intro text:nth-child(3) { animation-delay: -2s; }
-
-.walker.walking .w-body {
-  animation: bob 0.36s ease-in-out infinite alternate;
-}
-
-.walker.walking .l1 { animation: step 0.36s ease-in-out infinite alternate; }
-.walker.walking .l2 { animation: step 0.36s ease-in-out infinite alternate-reverse; }
-
-.walker.hop svg {
-  animation: hop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
-}
-
-.w-bubble {
-  position: absolute;
-  left: calc(100% + 6px);
-  top: -6px;
-  width: max-content;
-  max-width: 11rem;
-  padding: 4px 10px;
-  font: 700 1.1rem/1.2 var(--hand);
-  color: var(--ink);
-  text-align: left;
-  background: var(--sheet);
-  border: 1.5px solid var(--ink);
-  border-radius: 12px 12px 12px 2px;
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  pointer-events: none;
-}
-
-.walker.talk .w-bubble {
-  opacity: 1;
-  transform: none;
-}
-
-.walker:focus-visible {
-  outline: 3px solid var(--marigold);
-  outline-offset: 2px;
-  border-radius: 8px;
-}
-
-@keyframes bob { to { transform: translateY(-1.5px); } }
-@keyframes step { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
-@keyframes hop { 40% { transform: translateY(-10px) rotate(-6deg); } }
-@keyframes drift { to { transform: translateY(-3px) rotate(8deg); } }
-
-/* Character cameos */
-.cameo {
-  float: right;
-  width: 132px;
-  margin: 4px 0 var(--s2) var(--s4);
-  text-align: center;
-}
-
-.cameo-art {
-  display: flex;
-  justify-content: center;
-  gap: 2px;
-}
-
-.cameo .portrait,
-.cameo .face {
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.cameo[data-who="father teacher"],
-.cameo[data-who="meera aarav"] {
-  width: 196px;
-}
-
-.cameo[data-who="father teacher"] .portrait,
-.cameo[data-who="meera aarav"] .face {
-  width: 50%;
-}
-
-.cameo[data-who="meera aarav"] .face {
-  max-width: 76px;
-}
-
-.cameo figcaption {
-  margin-top: 2px;
-  font: 700 1.15rem/1.15 var(--hand);
-  color: var(--red);
-}
-
-.portrait .wash {
-  opacity: 0.62;
-  transform: translate(2.5px, 2px);
-}
-
-.portrait .ln {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  filter: url(#wobble);
-}
-
-.portrait .ln.thin { stroke-width: 1.3; }
-.portrait .red { fill: none; stroke: var(--red); stroke-width: 2.4; stroke-linecap: round; }
-.portrait .red.thick { stroke-width: 4; }
-.portrait .pupil { fill: var(--ink); }
-.portrait .ltr { font: 700 22px var(--hand); }
-
-.portrait .floaty text {
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-  animation: wobble-letter 2.6s ease-in-out infinite alternate;
-}
-
-.portrait .floaty text:nth-child(2) { animation-delay: -0.7s; }
-.portrait .floaty text:nth-child(3) { animation-delay: -1.4s; }
-.portrait .floaty text:nth-child(4) { animation-delay: -2s; }
-
-@keyframes wobble-letter {
-  from { transform: rotate(-14deg) translateY(0); }
-  to { transform: rotate(16deg) translateY(-4px); }
 }
 
 /* The essay wanders: side quests */
@@ -2016,16 +1693,6 @@ footer p {
 @keyframes pop {
   from { opacity: 0; transform: translateY(-6px) scale(0.97); }
   to { opacity: 1; transform: none; }
-}
-
-/* Doodles react, and the window opens */
-.doodle.wiggle {
-  animation: wiggle 0.6s ease;
-}
-
-@keyframes wiggle {
-  25% { transform: rotate(-3deg); }
-  60% { transform: rotate(2.5deg); }
 }
 
 .doodle-btn {
@@ -2126,11 +1793,6 @@ footer p {
     overflow: hidden;
     clip: rect(0 0 0 0);
   }
-
-  .w-bubble {
-    font-size: 1rem;
-    max-width: 9rem;
-  }
 }
 
 @media (max-width: 700px) {
@@ -2138,21 +1800,6 @@ footer p {
     left: 2px;
     width: 38px;
     min-height: 38px;
-  }
-
-  .cameo {
-    width: 96px;
-    margin-left: var(--s3);
-  }
-
-  .cameo[data-who="father teacher"],
-  .cameo[data-who="meera aarav"] {
-    width: 140px;
-  }
-
-  .cameo figcaption {
-    font-size: 1rem;
-    line-height: 1.2;
   }
 
   .side-note {
@@ -2163,12 +1810,6 @@ footer p {
     width: 92px;
     margin-left: var(--s3);
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .chapter-head.unturned { opacity: 1; transform: none; }
-  .portrait .floaty text,
-  .walker * { animation: none !important; }
 }
 
 /* Wide screens: doodles and portraits stack in the right gutter, beside the text, never on it */
@@ -2190,84 +1831,12 @@ footer p {
     width: 100%;
     margin: 0;
   }
-
-  .cameo {
-    position: relative;
-    z-index: 1;
-    clear: right;
-    margin: 0 -64px var(--s4) 0;
-  }
-
-  .cameo[data-who="father teacher"],
-  .cameo[data-who="meera aarav"] {
-    margin-right: -128px;
-  }
 }
 
-.answer-label{margin:.9rem 0 .2rem;font-family:"Caveat",cursive;font-size:1.15rem;color:#c0392b}
-
-/* Real photos in place of doodles and portraits: taped-in snapshots */
-.doodle.photo {
-  margin: 0;
-  padding: 5px 5px 0;
-  background: #fff;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
-  transform: rotate(-2deg);
-}
-.doodle.photo img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 160 / 140;
-  object-fit: cover;
-}
-/* what the photo stands for, written under it like a caption on a snapshot */
-.doodle.photo figcaption {
-  padding: 4px 2px 6px;
-  font: 700 1.05rem/1.15 var(--hand);
-  color: var(--red);
-  text-align: center;
-}
-.cameo .portrait.photo {
-  display: block;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: top;
-  padding: 4px;
-  background: #fff;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  transform: rotate(1.5deg);
-}
-.credits { font-size: 0.95rem; }
-
-/* Photos read bigger than the doodles they replaced, so they stay visible beside the text */
-.doodle.photo { width: 196px; }
-.cameo:has(.photo) { width: 168px; }
-/* Cut-out photos (background removed): no snapshot frame, just a soft shadow on the page */
-.doodle.photo.cutout { padding: 0; background: none; border: 0; box-shadow: none; }
-.doodle.photo.cutout img { aspect-ratio: auto; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.22)); }
-.cameo .portrait.photo { padding: 0; background: none; border: 0; box-shadow: none; aspect-ratio: auto; object-fit: contain; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.22)); }
-@media (min-width: 1100px) {
-  .doodle.photo { width: 196px; margin-right: -110px; }
-}
-@media (max-width: 1099px) {
-  .doodle.photo { width: 150px; }
-  .cameo:has(.photo) { width: 140px; }
-}
-@media (max-width: 700px) {
-  .doodle.photo { width: 120px; }
-  .cameo:has(.photo) { width: 112px; }
-}
+.answer-label {margin:.9rem 0 .2rem;font-family:"Caveat",cursive;font-size:1.15rem;color:#c0392b}
 @media (min-width: 1100px) {
   .doodle-btn { width: 196px; margin-right: -110px; }
 }
-
-/* Narrow screens: the sound button sits in the bottom-left corner, so Ishaan stands just above it */
-@media (max-width: 1099px) {
-  .walker { bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
-}
-
 
 /* Layout fixes */
 .stack .recap + .row { margin-top: var(--s4); }
@@ -2278,9 +1847,38 @@ footer p {
 @media (min-width: 701px) {
   #sim-fix .stats { grid-template-columns: repeat(5, 1fr); }
 }
-@media (min-width: 1100px) {
-  .cameo:has(.photo) { margin-right: -104px; }
-}
+
+
+/* Plainer look: handwriting only for headings, flat cards, one button shape */
+:root { --radius: 6px; }
+.stack button { border-width: 1.5px; box-shadow: none; }
+.stack button:active:not(:disabled) { transform: none; }
+.sim { box-shadow: none; }
+.chapter + .chapter { box-shadow: none; }
+#sim-intro { background-image: none; border: 0; box-shadow: none; }
+#sim-intro h3 { font: 650 1.45rem/1.25 var(--display); }
+#sim-intro .fact-card,
+#sim-intro .fact-card:nth-of-type(odd) { transform: none; box-shadow: none; border-radius: 6px; }
+#sim-cost { outline: 0; padding: var(--s5); }
+.answer-label,
+.scale-ends,
+.side-note .tally,
+.stack .card-kicker,
+.stack .top20 span { font: 600 0.88rem/1.4 var(--body); }
+.stack .recap .eyebrow { font: 600 0.8rem/1.4 var(--body); }
+.stack .recap { border-width: 1px; }
+.side-note { border-radius: 6px; border-width: 1px; }
+.side-note::before { display: none; }
+.sound-toggle { left: 14px; min-height: 40px; padding: 4px 12px 4px 8px; font: 600 0.85rem/1 var(--body); border-width: 1.5px; box-shadow: none; }
+.sound-toggle[aria-pressed="false"] { border-style: solid; }
+.sound-toggle:active { transform: none; }
 @media (max-width: 1099px) {
-  .cameo { clear: right; }
+  .sound-toggle { left: 2px; padding: 0; }
+}
+@media (max-width: 700px) {
+  #sim-examiner .compare { font-size: 0.85rem; }
+  #sim-examiner .compare th,
+  #sim-examiner .compare td { padding: 6px 4px; }
+  #sim-examiner .compare th:last-child { font-size: 0; }
+  #sim-examiner .compare th:last-child::after { content: "Gets it?"; font-size: 0.85rem; }
 }

@@ -7,10 +7,10 @@ const WANDER_COST = 15;
 const STEPS = [
   { title: "Step 1: state the rule (1 mark)", options: [
     { text: "Height ÷ shadow is the same for both", ok: true },
-    { text: "Height × shadow is the same for both", ok: false, why: "Multiplying makes a tall tank cast a short shadow. The sun disagrees." }
+    { text: "Height × shadow is the same for both", ok: false, why: "Multiplying makes a tall tank cast a short shadow." }
   ] },
   { title: "Step 2: substitute (1 mark)", options: [
-    { text: "h ÷ 1.5 = 12 ÷ 1", ok: false, why: "Upside down. The tank would be 18 m and very proud of itself." },
+    { text: "h ÷ 1.5 = 12 ÷ 1", ok: false, why: "Upside down. The tank would come out 18 m tall." },
     { text: "h ÷ 12 = 1 ÷ 1.5", ok: true }
   ] },
   { title: "Step 3: answer (1 mark)", options: [
@@ -58,7 +58,7 @@ export function mount(root) {
       wandered++;
       left = Math.max(0, left - WANDER_COST);
       sound.cross();
-      live.textContent = `Lovely thought: at that moment the sun is at 45 degrees, so height equals shadow. ${WANDER_COST} seconds gone. The examiner cannot see curiosity.`;
+      live.textContent = `Lovely thought: at that moment the sun is at 45 degrees, so height equals shadow. ${WANDER_COST} seconds gone.`;
       tickClock();
     }, "ghost");
     area.append(top, paper, wander, live);

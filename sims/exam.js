@@ -47,8 +47,8 @@ export function earns(line, text, mode) {
   if (exact?.word) return { ok: true, why: `found the key word "${exact.word}".` };
   const idea = findPhrase(text, line.ideas);
   if (mode === "ideas" && idea?.word) return { ok: true, why: `the idea is there ("${idea.word}"). Accepted.` };
-  if (exact?.negated) return { ok: false, why: `you wrote "${exact.negated}", but right after a "no" or "not". Nice try.` };
-  if (idea?.word) return { ok: false, why: `the key wanted "${line.exact[0]}". You said "${idea.word}". Nice science, no marks.` };
+  if (exact?.negated) return { ok: false, why: `you wrote "${exact.negated}", but right after a "no" or "not".` };
+  if (idea?.word) return { ok: false, why: `the key wanted "${line.exact[0]}". You said "${idea.word}". Correct, but no mark.` };
   return { ok: false, why: `nothing about this yet (the key wants "${line.exact[0]}").` };
 }
 
@@ -164,7 +164,7 @@ export function mount(root) {
       note.textContent = "Same answer, full marks. Nothing about the student changed, only the rule. Real keys vary, and examiners marking hundreds of scripts are under pressure to stay strict. This is a model of that pressure, not a claim about every board.";
     } else if (state.answer === "memorised") {
       note.hidden = false;
-      note.textContent = "One sentence, three key words, full marks. It does not say why any of it happens. The key does not mind.";
+      note.textContent = "One sentence, three key words, full marks. It never says why any of it happens.";
     } else if (custom && !text.trim()) {
       note.hidden = false;
       note.textContent = "Write a sentence or two. Try saying it with and without the textbook words, or try \"there is no refraction\" and see if the examiner falls for it.";

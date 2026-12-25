@@ -51,7 +51,7 @@ export function setPressed(btn, on) {
   btn.classList.toggle("on", !!on);
 }
 
-// ---- Sound: on by default (the reader can mute it, and the choice is remembered).
+// ---- Sound: off by default (the reader can turn it on, and the choice is remembered).
 // Browsers only allow audio after a gesture, so the AudioContext is created on the first
 // tap, click or key press. Nothing plays, and nothing errors, before that.
 let ctx = null;
@@ -76,7 +76,7 @@ function unlock() {
   addEventListener(ev, unlock, { capture: true, passive: true }));
 
 export const sound = {
-  on: stored !== "off",
+  on: stored === "on",
   toggle(v = !this.on) {
     this.on = v;
     try { localStorage.setItem(KEY, v ? "on" : "off"); } catch (e) { /* private mode */ }

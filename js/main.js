@@ -1,6 +1,4 @@
 import { sound, setPressed } from "./ui.js";
-import { mountCameos } from "./characters.js";
-import { mountWalker } from "./walker.js";
 
 const sims = {
   "sim-intro": () => import("../sims/hook.js"),
@@ -8,7 +6,6 @@ const sims = {
   "sim-examiner": () => import("../sims/examiner.js"),
   "sim-timed": () => import("../sims/timed.js"),
   "sim-class": () => import("../sims/class100.js"),
-  "sim-thinker": () => import("../sims/thinker.js"),
   "sim-cost": () => import("../sims/pipeline.js"),
   "sim-fix": () => import("../sims/redesign.js"),
   "sim-wrap": () => import("../sims/wrapup.js"),
@@ -25,7 +22,7 @@ for (const el of document.querySelectorAll(".sim")) {
 
 const still = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// ---- Sound button: floats in the margin, on by default, remembers the choice ----
+// ---- Sound button: off by default, remembers the choice ----
 const toggle = document.getElementById("sound-toggle");
 if (toggle) {
   const show = on => {
@@ -56,53 +53,28 @@ if (bar) {
   paint();
 }
 
-// ---- Doodles draw themselves in, and pages turn in, the first time they scroll into view ----
-const doodles = [...document.querySelectorAll(".doodle")];
-const heads = [...document.querySelectorAll(".chapter-head")];
-if ("IntersectionObserver" in window && !still) {
-  doodles.forEach(d => {
-    d.querySelectorAll(".ink path, .red path, .red circle, .paint").forEach(el => el.setAttribute("pathLength", "1"));
-    d.classList.add("pending");
-  });
-  heads.forEach(h => h.classList.add("unturned"));
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      const el = e.target;
-      io.unobserve(el);
-      if (el.classList.contains("chapter-head")) { el.classList.remove("unturned"); return; }
-      el.getBoundingClientRect();
-      el.classList.add("drawn");
-      requestAnimationFrame(() => el.classList.remove("pending"));
-    });
+// ---- The window doodle: draws itself in, and opens onto what Ishaan imagines when pressed ----
+const doodle = document.querySelector(".doodle");
+if (doodle && "IntersectionObserver" in window && !still) {
+  doodle.querySelectorAll(".ink path, .red path, .red circle").forEach(el => el.setAttribute("pathLength", "1"));
+  doodle.classList.add("pending");
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    doodle.classList.add("drawn");
+    requestAnimationFrame(() => doodle.classList.remove("pending"));
   }, { threshold: 0.35 });
-  doodles.forEach(d => io.observe(d));
-  heads.forEach(h => io.observe(h));
+  io.observe(doodle);
 }
-
-// Doodles wiggle when poked. The window doodle opens onto what Ishaan imagines.
-doodles.forEach(d => {
-  const wiggle = () => {
-    if (still) return;
-    d.classList.remove("wiggle");
-    void d.getBoundingClientRect();
-    d.classList.add("wiggle");
-  };
-  d.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") wiggle(); });
-  d.addEventListener("animationend", () => d.classList.remove("wiggle"));
-  const btn = d.closest(".doodle-btn");
-  if (btn) {
-    btn.addEventListener("click", () => {
-      const on = btn.getAttribute("aria-pressed") !== "true";
-      btn.setAttribute("aria-pressed", on ? "true" : "false");
-      btn.querySelector(".doodle-hint").textContent = on ? "what he sees out there" : "tap: where did he go?";
-      wiggle();
-      sound.tick();
-    });
-  } else {
-    d.addEventListener("click", wiggle);
-  }
-});
+const windowBtn = document.querySelector(".doodle-btn");
+if (windowBtn) {
+  windowBtn.addEventListener("click", () => {
+    const on = windowBtn.getAttribute("aria-pressed") !== "true";
+    windowBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    windowBtn.querySelector(".doodle-hint").textContent = on ? "what he sees" : "tap the window";
+    sound.tick();
+  });
+}
 
 // ---- The essay wanders: some phrases open a side quest ----
 const wanders = [...document.querySelectorAll(".wander")];
@@ -120,12 +92,9 @@ wanders.forEach(w => {
     sound.tick();
     if (tally) {
       tally.textContent = found.size === wanders.length
-        ? `Side quest ${found.size} of ${wanders.length}. You found them all. Ishaan would approve.`
+        ? `Side quest ${found.size} of ${wanders.length}. That is all of them.`
         : `Side quest ${found.size} of ${wanders.length} found.`;
     }
     if (found.size === wanders.length) document.body.classList.add("all-quests");
   });
 });
-
-mountCameos();
-mountWalker();

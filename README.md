@@ -18,15 +18,15 @@ An interactive explorable about how exam-first schooling treats minds that think
 
 ## What is it?
 
-A scrollable essay, styled like a school exercise book, with small simulations you can play with. The film *Taare Zameen Par* (2007) runs through it as an example: Ishaan, the boy everyone calls lazy, and Nikumbh, the teacher who finally sees how his mind works.
+A scrollable essay, styled like a school exercise book, with small simulations you can play with. It opens and closes with the film *Taare Zameen Par* (2007) and Ishaan, the boy everyone calls lazy.
 
-1. **Two ways to think** - four puzzles with more than one road, on a chalkboard, including a side quest you can only solve by wandering off and finding a clue.
-2. **The exam funnel** - mark a rainbow answer with a strict key, race the clock as the examiner, sit the side-quest puzzle again as a timed exam question, then watch a class of 100 get ranked (and re-ranked by what they actually know). A sticky note shows where your own choices sit on a line-to-web scale.
+1. **Two ways to think** - four puzzles with more than one road, including a side quest you can only solve by wandering off and finding a clue.
+2. **The exam funnel** - mark a rainbow answer with a strict key, race the clock as the examiner, sit the side-quest puzzle again as a timed exam question, then watch a class of 100 get ranked (and re-ranked by what they actually know).
 3. **What gets lost** - *Be Meera*: play one student through four school years and two big gates, then replay as Aarav and compare. An optional panel lets you change the rules.
 4. **What could change** - drag assessment blocks onto an exam paper and try to hit three goals at once.
-5. **The last scene** - a recap card of your run that you can save as an image, plus the fine print.
+5. **The last scene** - a recap card of your run that you can save as an image, the limits of the model, and the sources.
 
-Small extras: a tiny Ishaan walks down the margin as you read (tap him), some phrases open side quests, and the window doodle in section 1 shows what Ishaan imagines. Sound is on by default and the mute button remembers your choice.
+Small extras: some phrases open side quests, and the window doodle in section 1 shows what Ishaan imagines. Sound is off by default, and the button remembers your choice.
 
 ## Why I Built It
 
@@ -66,12 +66,10 @@ non-linear-thinkers/
 ├── js/state.js         # the reader's choices, in memory only
 ├── js/ui.js            # shared helpers: count-ups, stamps, optional sound
 ├── js/drag.js          # touch + mouse drag for cards
-├── js/characters.js    # hand-drawn SVG portraits of the characters
 ├── js/faces.js         # small SVG faces for Meera, Aarav and classmates
-├── js/walker.js        # the little Ishaan who walks down the margin
 ├── fonts/              # Fraunces, Source Sans 3 and Caveat (self-hosted)
 ├── sims/               # one file per simulation
-├── assets/             # README screenshot, favicon, share image, photos
+├── assets/             # README screenshot, favicon, share image
 ├── CNAME               # custom domain for GitHub Pages
 └── LICENSE
 ```
@@ -79,29 +77,19 @@ non-linear-thinkers/
 ## Good to know
 
 - **It's a model, not real data.** Every student, mark and cutoff is simulated from my own assumptions. It shows how the system works, not real numbers for real students or boards. The last section of the site says what the model leaves out.
-- **Nothing leaves your browser.** Your choices are kept in memory only, and the mute button is the only thing saved.
+- **Nothing leaves your browser.** Your choices are kept in memory only, and the sound setting is the only thing saved.
 - **AI helped with the code.** I used an AI assistant to help write, explain and test parts of the code.
-- **No AI-made art or audio.** The photos are from Wikimedia Commons (credited below), and everything else is drawn with code.
+- **No AI-made art or audio.** Everything you see and hear is made with code.
 
 ## Credits
 
 - National Education Policy 2020, Ministry of Education, India
+- CBSE marking scheme, Class 10, 2025: general instructions to examiners
+- Burdett, N. (2017), Review of High Stakes Examination Instruments, RISE Working Paper 17/018
+- Business Today (2026), on CBSE's 2026 board exam changes
 - ASER reports, Pratham
 - PARAKH, national assessment centre under NEP 2020
 - Format inspired by Nicky Case's explorable explanations (blog.ncase.me)
-
-### Photo credits
-
-All from Wikimedia Commons. Resized; the four marked "background removed" were also cut out of their backgrounds:
-
-- Darsheel Safary (Ishaan): Bollywood Hungama, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0), [file](https://commons.wikimedia.org/wiki/File:DarsheelSafary.jpg), background removed
-- Aamir Khan (Mr Nikumbh): Bollywood Hungama, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0), [file](https://commons.wikimedia.org/wiki/File:AamirKhan.jpg), background removed
-- Kitchen funnel: Donovan Govan, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0), [file](https://commons.wikimedia.org/wiki/File:Kitchen_Funnel.jpg), background removed
-- Finger signpost at a fork in the road, Hardcake Hall: Roger Templeman, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0), [file](https://commons.wikimedia.org/wiki/File:Finger_signpost_at_fork_in_road_at_Hardcake_Hall_-_geograph.org.uk_-_7724976.jpg)
-- Used wooden paintbrushes: dejankrsmanovic, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0), [file](https://commons.wikimedia.org/wiki/File:Various_Used_Wooden_Paintbrushes_-_41511977320.jpg), background removed
-- Wilf Perreault painting in his studio: Wilf Perreault, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), [file](https://commons.wikimedia.org/wiki/File:Wilf-_painting_in_his_studio_2007_sm.jpg)
-
-The photos keep their own licences above (the cut-out funnel stays CC BY-SA 3.0); the MIT License covers the code and text only.
 
 ## License
 

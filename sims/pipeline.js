@@ -7,9 +7,9 @@ import { face } from "../js/faces.js";
 // kw / cur multiply how much this student gets out of drilling / exploring.
 export const PLAYERS = {
   Meera: { start: { prep: 40, und: 55 }, kw: 0.8, cur: 1.3,
-    blurb: "Meera takes things apart to see how they work. Lists of keywords slide off her brain like water off a duck." },
+    blurb: "Meera takes things apart to see how they work. Memorising lists of keywords is hard for her." },
   Aarav: { start: { prep: 50, und: 45 }, kw: 1.2, cur: 0.8,
-    blurb: "Aarav remembers lists easily and likes knowing exactly what the teacher wants. Not a bad way to be." }
+    blurb: "Aarav remembers lists easily and likes knowing exactly what the teacher wants." }
 };
 
 export const YEARS = [
@@ -28,13 +28,13 @@ export const YEARS = [
   { year: "Class 11", textSci: "Science stream. Everyone in your section has joined a coaching centre: six hours a day, on top of school. The section also runs weekly mock tests.",
     textOther: "Not the Science stream. Your friends there have joined coaching for the engineering entrance. You will sit a general university entrance instead, which is also a fast multiple-choice test.",
     options: [
-      { label: "Join coaching", prep: 18, und: 2, web: 0, says: "You learn 200 question types and the tricks for each. Sleep is a rumour." },
+      { label: "Join coaching", prep: 18, und: 2, web: 0, says: "You learn 200 question types and the tricks for each. You sleep less." },
       { label: "Keep evenings for the library and your projects", prep: 2, und: 12, web: 1, says: "You read about why bridges stand up and build one from ice-cream sticks. It holds a brick." }
     ] },
   { year: "Class 12", text: "Mock tests every Sunday. You notice the questions follow patterns, and honestly the patterns are more interesting than the answers.",
     options: [
       { label: "Drill past papers until the patterns are automatic", prep: 15, und: 1, web: 0, says: "You can now solve a question before you finish reading it. You could not say why it works." },
-      { label: "Chase why the patterns exist", prep: 3, und: 10, web: 1, says: "You find out why. It is beautiful. It is not on the test." }
+      { label: "Chase why the patterns exist", prep: 3, und: 10, web: 1, says: "You find out why. It is not on the test." }
     ],
     gate: "entrance" }
 ];
@@ -187,7 +187,7 @@ export function mount(root) {
       const msg = gap > 15
         ? `A gap of ${gap} points. All that understanding is real. It just was not on the test, and the system only ever saw the second number.`
         : gap < -15
-          ? `Your marks are ${-gap} points ahead of your understanding. The system is delighted. You, a bit less sure.`
+          ? `Your marks are ${-gap} points ahead of your understanding.`
           : `Marks and understanding roughly agree, which is what an exam is supposed to do.`;
       end.append(make("p", msg));
       const other = name === "Meera" ? "Aarav" : "Meera";

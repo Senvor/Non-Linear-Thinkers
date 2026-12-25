@@ -27,9 +27,9 @@
 <body>
 <a class="skip-link" href="#intro">Skip to the essay</a>
 <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
-<button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="true">
+<button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="waves" d="M15.5 9c1.2 1.6 1.2 4.4 0 6M18 6.5c2.4 3 2.4 8 0 11"/></svg>
-  <span class="label">Sound on</span>
+  <span class="label">Sound off</span>
 </button>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -97,17 +97,16 @@
           <text x="102" y="96" transform="rotate(30 102 96)">q</text>
         </g>
       </svg>
-      <span class="doodle-hint" aria-hidden="true">tap: where did he go?</span>
+      <span class="doodle-hint" aria-hidden="true">tap the window</span>
     </button>
-    <figure class="cameo" data-who="ishaan"><figcaption>Ishaan, 8</figcaption></figure>
-    <p class="film" data-note="Ishaan">Meet Ishaan Awasthi. He is eight, he lives in Mumbai, and he is the boy at the centre of <cite>Taare Zameen Par</cite>, the 2007 film directed by Aamir Khan. Letters and words won't make sense for him on the page. Give him a maths question, though, and it turns into a whole adventure inside his head. His teachers see a boy staring out of the window. The film shows us where he went.</p>
+    <p>Meet Ishaan Awasthi. He is eight, he lives in Mumbai, and he is the boy at the centre of <cite>Taare Zameen Par</cite>, the 2007 film directed by Aamir Khan. Letters and words won't make sense for him on the page. Give him a maths question, though, and it turns into a whole adventure inside his head. His teachers see a boy staring out of the window. The film shows us where he went.</p>
     <p>Some people think in a straight line. Step one, step two, step three, done. Others think like a spider's web. They jump, <button class="wander" id="w1" type="button" aria-expanded="false" aria-controls="side-1">link a cricket fact to a physics problem</button>, wander off for a bit and come back holding the answer. Neither is better. Most of us do both, depending on the day and the puzzle.</p>
     <aside class="side-note" id="side-1" hidden>
-      <p>A real one: a bouncer and a ball you throw straight up are doing the same thing, falling along a curve called a parabola. Add spin and the air pushes the ball sideways. That push is the Magnus effect, the same reason a free kick bends round the wall.</p>
+      <p>A real one: after it pitches, a bouncer flies the same kind of curve as a ball you lob to a friend, roughly a parabola. Add spin and the air pushes the ball sideways. That push is the Magnus effect, the same reason a free kick bends round the wall.</p>
       <p class="tally"></p>
     </aside>
-    <p>Indian schooling is built around a few very large exams, and those exams have strong opinions about which kind counts. We will get there. First, some puzzles. Each one has more than one road, and none of the roads is wrong. That is sort of the point.</p>
-    <p class="aside-note">A note before we start: Ishaan has dyslexia, a specific learning difference, and the film is about that. This essay is about something wider, minds that don't run in a straight line. Ishaan is a good guide to both, so he will keep turning up.</p>
+    <p>Indian schooling is built around a few very large exams, and those exams have strong opinions about which kind counts. We will get there. First, some puzzles. Each one has more than one road, and none of the roads is wrong.</p>
+    <p class="aside-note">Ishaan has dyslexia, a specific learning difference, and the film is about that. This essay is about something wider: minds that don't run in a straight line.</p>
     <div class="sim loading" id="sim-intro"></div>
   </section>
 
@@ -116,20 +115,17 @@
       <span class="num" aria-hidden="true">2</span>
       <h2 id="h-exam">The exam funnel</h2>
     </div>
-    <figure class="doodle photo cutout"><img src="assets/photos/funnel.webp" alt="A plastic kitchen funnel: a wide mouth narrowing to a thin spout" loading="lazy" decoding="async"><figcaption>Lakhs go in. A few come out.</figcaption></figure>
     <p>Every year, lakhs of students write the same paper on the same day. Examiners then mark huge stacks of answer sheets against a key: a list of the points, and often <button class="wander" id="w2" type="button" aria-expanded="false" aria-controls="side-2">the exact words</button>, that a good answer should contain. That is fair in one way, because everyone is judged by the same list. It is unfair in another, because the list only knows one road.</p>
     <aside class="side-note" id="side-2" hidden>
       <p>To be fair to marking schemes: they exist so that thousands of examiners, in hundreds of towns, give the same answer the same mark. That is a real problem and a key solves it. The trouble starts when "the points" quietly turn into "the words".</p>
       <p class="tally"></p>
     </aside>
-    <figure class="cameo" data-who="father teacher"><figcaption>His father, and the red pen</figcaption></figure>
-    <p class="film" data-note="Ishaan">Ishaan meets this funnel early. He fails so often that he has to repeat Class 3. Nobody asks why. He is a troublemaker, he hates studying, and his father is sure it is plain laziness. The marks become the whole story of him, and the story is wrong.</p>
-    <p>Mark an answer yourself first. Then the water tank from the side quest comes back in exam clothes, and after that we watch the same rules sort a whole class.</p>
+    <p>The official rules are kinder than that. CBSE's 2025 <a href="https://www.cbse.gov.in/cbsenew/Marking-Scheme/2025/X/X%20_011_MS_Manipuri.pdf" target="_blank" rel="noopener">instructions to examiners</a> say students "can have their own expression", and a correct answer should get its marks. The same page also says the scheme should be "strictly adhered to and religiously followed". The games below show what happens when the second line wins.</p>
+    <p>Mark one answer first. Then be the examiner, sit the water tank as an exam question, and watch the same rules sort a whole class.</p>
     <div class="sim loading" id="sim-exam"></div>
     <div class="sim loading" id="sim-examiner"></div>
     <div class="sim loading" id="sim-timed"></div>
     <div class="sim loading" id="sim-class"></div>
-    <div class="sim loading" id="sim-thinker"></div>
   </section>
 
   <section id="cost" class="chapter" aria-labelledby="h-cost">
@@ -137,14 +133,11 @@
       <span class="num" aria-hidden="true">3</span>
       <h2 id="h-cost">What gets lost</h2>
     </div>
-    <figure class="doodle photo"><img src="assets/photos/signpost.webp" alt="A finger signpost where a country road forks in two" loading="lazy" decoding="async"><figcaption>Science this way. Everything else, that way.</figcaption></figure>
     <p>A mark is never just a number. Class 10 marks help decide your stream. Your stream decides which entrance exams you can sit. Those decide your college, and your college has a lot to say about the rest. <button class="wander" id="w3" type="button" aria-expanded="false" aria-controls="side-3">A few marks at fifteen</button> can echo for years.</p>
     <aside class="side-note" id="side-3" hidden>
       <p>Thales, the pyramid-measuring man from the side quest, has his own story about this. The way Plato tells it, he was so busy looking at the stars that he fell into a well, and a servant girl laughed at him for missing what was at his feet. People who look up have been teased for over two thousand years. They also measured the pyramids.</p>
       <p class="tally"></p>
     </aside>
-    <p class="film" data-note="Ishaan">For Ishaan, the cost shows up fast. After one meeting with the principal, he is packed off to boarding school. Alone and scared, he goes quiet. The boy who drew on everything sits in art class and can't put anything on the page. The marks didn't only measure him. They took something away.</p>
-    <figure class="cameo" data-who="meera aarav"><figcaption>Meera and Aarav</figcaption></figure>
     <p>Reading about it only goes so far, so play it. You are Meera. You get four school years and four choices, and every Indian student will recognise them.</p>
     <div class="sim loading" id="sim-cost"></div>
   </section>
@@ -154,12 +147,8 @@
       <span class="num" aria-hidden="true">4</span>
       <h2 id="h-fix">What could change</h2>
     </div>
-    <figure class="doodle photo cutout"><img src="assets/photos/paintbrushes.webp" alt="A row of used paintbrushes with paint still on their bristles" loading="lazy" decoding="async"><figcaption>Ishaan's way in: paint.</figcaption></figure>
-    <p>Complaining about exams is easy. Designing a better one is hard, because a fair exam still has to be marked for lakhs of students, by tired teachers, before results day. Policy is moving. The National Education Policy 2020 asks for assessment that tests understanding instead of rote recall. Turning that into an actual paper is the tricky part.</p>
-    <figure class="cameo" data-who="nikumbh"><figcaption>Mr Nikumbh, art teacher</figcaption></figure>
-    <p class="film" data-note="Nikumbh">In the film, the change starts with one person. Ram Shankar Nikumbh, a new art teacher played by Aamir Khan himself, looks at Ishaan's work instead of his marks. Where everyone else saw a lazy kid, he sees a pattern. He works out that Ishaan has dyslexia and teaches him in a way that fits how his mind works. The reading gets better. So do the marks, and so does everything else.</p>
-    <blockquote class="pull"><p>A test can show you a mark. It takes a teacher to see the mind behind it.</p></blockquote>
-    <p>One great teacher can't be copied into every classroom. A better exam can at least stop getting in their way. Your turn: build one, and try to hit three goals at once.</p>
+    <p>Complaining about exams is easy. Designing a better one is hard, because a fair exam still has to be marked for lakhs of students, by tired teachers, before results day. Policy is moving. The National Education Policy 2020 asks for assessment that tests understanding instead of rote recall. CBSE planned about half of its 2026 Class 10 and 12 papers around competency-based questions. Turning that into a paper that works is the tricky part.</p>
+    <p>In the film, the change starts with one person. Nikumbh, the new art teacher, looks at Ishaan's work instead of his marks, works out that he has dyslexia, and teaches him in a way that fits. One great teacher can't be copied into every classroom. A better exam can at least stop getting in their way. Your turn: build one, and try to hit three goals at once.</p>
     <div class="sim loading" id="sim-fix"></div>
   </section>
 
@@ -168,9 +157,8 @@
       <span class="num" aria-hidden="true">5</span>
       <h2 id="h-end">The last scene</h2>
     </div>
-    <figure class="doodle photo"><img src="assets/photos/easel.webp" alt="A painter at his easel in a studio full of finished paintings" loading="lazy" decoding="async"><figcaption>First prize, in the end.</figcaption></figure>
-    <p class="film" data-note="Ishaan"><cite>Taare Zameen Par</cite> ends with an art contest at the school. Ishaan's painting wins. Nikumbh, who painted a portrait of Ishaan, comes second. The boy the system had written off was brilliant all along. The system just had no box to tick for it.</p>
-    <p>That is the whole essay in one scene. Here is everything you did on one card, and under it, the fine print.</p>
+    <p><cite>Taare Zameen Par</cite> ends with an art contest at the school. Ishaan's painting wins, and Nikumbh's portrait of him comes second. He is the same boy who failed Class 3. What changed is what people looked at.</p>
+    <p>Here is everything you did, on one card. Under it are the limits of the model and the sources.</p>
     <div class="sim loading" id="sim-wrap"></div>
     <div class="sim loading" id="sim-notes"></div>
   </section>

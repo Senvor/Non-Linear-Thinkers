@@ -1,18 +1,13 @@
 import { make, button, sound } from "../js/ui.js";
 import { thinker, getRun, subscribe } from "../js/state.js";
-import { lean } from "./thinker.js";
 
-// [what, author, licence, licence url, file page, background removed?]
-const CREDITS = [
-  ["Darsheel Safary (Ishaan)", "Bollywood Hungama", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:DarsheelSafary.jpg", true],
-  ["Aamir Khan (Mr Nikumbh)", "Bollywood Hungama", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:AamirKhan.jpg", true],
-  ["Kitchen funnel", "Donovan Govan", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Kitchen_Funnel.jpg", true],
-  ["Finger signpost at a fork in the road, Hardcake Hall", "Roger Templeman", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", "https://commons.wikimedia.org/wiki/File:Finger_signpost_at_fork_in_road_at_Hardcake_Hall_-_geograph.org.uk_-_7724976.jpg"],
-  ["Used wooden paintbrushes", "dejankrsmanovic", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Various_Used_Wooden_Paintbrushes_-_41511977320.jpg", true],
-  ["Wilf Perreault painting in his studio", "Wilf Perreault", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Wilf-_painting_in_his_studio_2007_sm.jpg"]
-];
-
-const CLOSING = "Marks measure how well you walked one road on one day. They were never built to measure where a mind can go.";
+function lean(scale) {
+  if (scale < 0.2) return "Mostly along the line. You like a clear road, one step after another.";
+  if (scale < 0.4) return "Closer to the line, with the odd jump.";
+  if (scale < 0.6) return "Right in the middle. You switch roads depending on the puzzle, which is what most people actually do.";
+  if (scale < 0.8) return "Closer to the web. You often look for the shortcut, the pattern or the side door.";
+  return "Way out on the web. You jump, link and wander, and you usually get there.";
+}
 
 function recapData() {
   const t = thinker();
@@ -55,8 +50,6 @@ export function mount(root) {
   fallback.hidden = true;
   root.append(row, status, fallback);
 
-  root.append(make("p", CLOSING, "closing"));
-
   draw();
   subscribe(draw);
 
@@ -80,7 +73,7 @@ export function mount(root) {
 
   function asText() {
     const d = recapData();
-    return ["Non-linear thinkers: my run", ...recapLines(d).map(([k, v]) => `${k}: ${v}`), "", CLOSING, "nonlinearthinkers.senvor.dev"].join("\n");
+    return ["Non-linear thinkers: my run", ...recapLines(d).map(([k, v]) => `${k}: ${v}`), "", "nonlinearthinkers.senvor.dev"].join("\n");
   }
 
   function showFallback(msg) {
@@ -149,9 +142,7 @@ export function mount(root) {
       y = wrap(ctx, v, L, y, W - L - 90, 44) + 26;
     });
     y += 20;
-    ctx.fillStyle = "#1f2638"; ctx.font = `italic 600 36px ${display}`;
-    y = wrap(ctx, CLOSING, L, y, W - L - 90, 50);
-    y += 50;
+    y += 30;
     ctx.fillStyle = "#c0352b"; ctx.font = `700 38px ${hand}`;
     ctx.fillText("nonlinearthinkers.senvor.dev", L, y);
     return y + 90;
@@ -204,11 +195,14 @@ export function mountNotes(root) {
   root.append(make("h3", "Read further"));
   const links = [
     ["National Education Policy 2020 (Ministry of Education, India)", "https://www.education.gov.in/nep"],
+    ["CBSE marking scheme, Class 10, 2025: general instructions to examiners", "https://www.cbse.gov.in/cbsenew/Marking-Scheme/2025/X/X%20_011_MS_Manipuri.pdf"],
+    ["CBSE 2026 board exams: what changes under NEP 2020 (Business Today)", "https://www.businesstoday.in/education/exams/story/cbse-2026-board-exams-heres-what-majorly-changes-for-class-10-and-class-12-students-under-nep-2020-515841-2026-02-12"],
+    ["Burdett (2017): how much do high-stakes exams in India, Pakistan, Nigeria and Uganda test beyond recall?", "https://www.gov.uk/research-for-development-outputs/rise-working-paper-17-018-review-of-high-stakes-examination-instruments-in-primary-and-secondary-school-in-developing-countries"],
     ["ASER reports (Pratham): what children can actually read and do", "https://asercentre.org"],
     ["PARAKH: the national assessment centre set up under NEP 2020", "https://parakh.ncert.gov.in/"]
   ];
   const watch = [
-    ["Taare Zameen Par (2007), directed by Aamir Khan: the film that runs through this essay", "https://en.wikipedia.org/wiki/Taare_Zameen_Par"]
+    ["Taare Zameen Par (2007), directed by Aamir Khan: the film this essay starts and ends with", "https://en.wikipedia.org/wiki/Taare_Zameen_Par"]
   ];
   const ol = make("ul");
   links.forEach(([text, href]) => {
@@ -230,17 +224,4 @@ export function mountNotes(root) {
     wl.append(li);
   });
   root.append(wl);
-  root.append(make("h3", "Photo credits"));
-  const cl = make("ul", "", "credits");
-  CREDITS.forEach(([what, by, lic, licUrl, page, cut]) => {
-    const li = make("li");
-    const a = make("a", what);
-    a.href = page; a.target = "_blank"; a.rel = "noopener";
-    const l = make("a", lic);
-    l.href = licUrl; l.target = "_blank"; l.rel = "noopener";
-    li.append(a, document.createTextNode(` by ${by}, `), l, document.createTextNode(`, via Wikimedia Commons${cut ? "; background removed" : ""}.`));
-    cl.append(li);
-  });
-  root.append(cl);
-  root.append(make("p", "The photos of Darsheel Safary and Aamir Khan are of the actors at public events, not film stills. The drawings of Ishaan's father, the strict teacher, Meera and Aarav are original illustrations inspired by the film.", "note"));
 }
