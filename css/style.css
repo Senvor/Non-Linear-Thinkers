@@ -1935,3 +1935,6 @@ footer p {
   .sound-toggle.on-cover { display: none; }
   #sim-road { margin: var(--s4) 0 0; padding: var(--s4); }
 }
+
+/* Sample dots inside the Class of 100 key */
+.stack .dot.sample { position: relative; display: inline-block; width: 26px; height: 26px; margin: -4px 0; vertical-align: middle; cursor: default; }

@@ -41,7 +41,12 @@ export function mount(root) {
 
   function build() {
     const reveal = make("p", "", "reveal", { "aria-live": "polite" });
-    const legend = make("p", "Rank runs left to right, top to bottom: the top 20 are the first two rows. A red ring means \"labelled weak\" (bottom 30). A white centre means that student actually understands more than the class median. Tap or click a dot for its story.", "small");
+    // The key shows a real sample dot next to each rule, so the words and the picture always match
+    const sample = cls => make("span", "", "dot sample " + cls, { "aria-hidden": "true" });
+    const legend = make("p", "", "small");
+    legend.append("Rank runs left to right, top to bottom: the top 20 are the first two rows. A red ring ", sample("lin weak"),
+      " means \"labelled weak\" (bottom 30). A white ring ", sample("non hidden-talent"),
+      " means that student actually understands more than the class median. Tap or click a dot for its story.");
     const grid = make("div", "", "grid", { role: "group", "aria-label": "100 students, in rank order. Use arrow keys to move between them." });
     const top20 = make("div", "", "top20", { "aria-hidden": "true" });
     top20.append(make("span", "top 20"));
