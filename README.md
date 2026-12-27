@@ -6,8 +6,6 @@
 
 An interactive explorable about how exam-first schooling treats minds that think in jumps, links and side quests.
 
-![Hackatime](https://hackatime.hackclub.com/api/v1/badge/U0B4TE3MN1G/Senvor/non-linear-thinkers)
-
 **[Website](https://nonlinearthinkers.senvor.dev)**
 
 <a href="https://nonlinearthinkers.senvor.dev"><img src="assets/preview.png" alt="Non-Linear Thinkers title card" width="800" /></a>
