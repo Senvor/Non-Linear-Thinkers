@@ -16,7 +16,7 @@ An interactive explorable about how exam-first schooling treats minds that think
 
 ## What is it?
 
-It's a scrollable essay that looks like a school exercise book, with small simulations you can play with along the way. Instead of just reading the argument, you get to poke at it and see it for yourself.
+It's a scrollable Essay that looks like a school Exercise Book, with small Simulations you can play with along the way. Instead of just reading the argument, you get to poke at it and see it for yourself.
 
 It opens and closes with the film *Taare Zameen Par* (2007) and Ishaan, the boy everyone calls lazy.
 
@@ -37,7 +37,7 @@ I didn't want to just write another rant about it. With small interactive simula
 - **4. What could change**: drag assessment blocks onto an exam paper and try to hit three goals at once.
 - **5. The last scene**: a recap card of your run that you can save as an image, the limits of the model, and the sources.
 - **Small extras**: some phrases open side quests, and the window doodle in section 1 shows what Ishaan imagines.
-- **Optional sound**: it's off by default, and the button remembers your choice.
+- **Optional Sound**: it's off by default, and the button remembers your choice.
 
 ## How to Use It
 
