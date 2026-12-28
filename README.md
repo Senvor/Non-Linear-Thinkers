@@ -16,7 +16,7 @@ An interactive explorable about how exam-first schooling treats minds that think
 
 ## What is it?
 
-It is a scrollable Essay that looks like a school Exercise Book, with small Simulations you can play with along the way. Instead of just reading the argument, you get to poke at it and see it for yourself.
+It's a scrollable essay that looks like a school exercise book, with small simulations you can play with along the way. Instead of just reading the argument, you get to poke at it and see it for yourself.
 
 It opens and closes with the film *Taare Zameen Par* (2007) and Ishaan, the boy everyone calls lazy.
 
@@ -37,7 +37,7 @@ I didn't want to just write another rant about it. With small interactive simula
 - **4. What could change**: drag assessment blocks onto an exam paper and try to hit three goals at once.
 - **5. The last scene**: a recap card of your run that you can save as an image, the limits of the model, and the sources.
 - **Small extras**: some phrases open side quests, and the window doodle in section 1 shows what Ishaan imagines.
-- **Optional Sound**: it's off by default, and the button remembers your choice.
+- **Optional sound**: it's off by default, and the button remembers your choice.
 
 ## How to Use It
 
@@ -80,6 +80,7 @@ Then open http://localhost:8000
 
 - **It's a model, not real data.** Every student, mark and cutoff is simulated from my own assumptions. It shows how the system works, not real numbers for real students or boards. The last section of the site says what the model leaves out.
 - **Nothing leaves your browser.** Your choices are kept in memory only, and the sound setting is the only thing saved.
+- **Made with code.** The drawings, faces and sounds are all made in code, with no image or audio files.
 
 ## Tech Stack
 
@@ -114,11 +115,6 @@ Non-Linear-Thinkers/
 - Building each simulation as its own plain JavaScript file
 - Finding and citing real sources, like CBSE examiner instructions
 - Cutting stuff: removing extras made the whole thing clearer
-
-## AI Usage
-
-- **AI helped with the code.** I used an AI assistant to help write, explain and test parts of the code.
-- **No AI-made art or audio.** Everything you see and hear is made with code.
 
 ## Credits
 
