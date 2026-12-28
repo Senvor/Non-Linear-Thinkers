@@ -37,7 +37,7 @@ I didn't want to just write another rant about it. With small interactive simula
 - **4. What could change**: drag assessment blocks onto an exam paper and try to hit three goals at once.
 - **5. The last scene**: a recap card of your run that you can save as an image, the limits of the model, and the sources.
 - **Small extras**: some phrases open side quests, and the window doodle in section 1 shows what Ishaan imagines.
-- **Optional Sound**: it's off by default, and the button remembers your choice.
+- **Optional sound**: it's off by default, and the button remembers your choice.
 
 ## How to Use It
 
